@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v16';
+const CACHE = 'coloring-house-v17';
 const ASSETS = [
   './',
   'index.html',
@@ -57,6 +57,24 @@ const ASSETS = [
   'images/vehicle-car.png',
   'images/thumbs/vehicle-car.jpg',
   'images/vehicle-plane.png',
+  'images/nature-house.png',
+  'images/thumbs/nature-house.jpg',
+  'images/nature-rainbow.png',
+  'images/thumbs/nature-rainbow.jpg',
+  'images/nature-beach.png',
+  'images/thumbs/nature-beach.jpg',
+  'images/fantasy-dragon.png',
+  'images/thumbs/fantasy-dragon.jpg',
+  'images/fantasy-fairy.png',
+  'images/thumbs/fantasy-fairy.jpg',
+  'images/fantasy-unicorn.png',
+  'images/thumbs/fantasy-unicorn.jpg',
+  'images/mid-zoo.png',
+  'images/thumbs/mid-zoo.jpg',
+  'images/mid-playground.png',
+  'images/thumbs/mid-playground.jpg',
+  'images/mid-firetruck.png',
+  'images/thumbs/mid-firetruck.jpg',
   'images/thumbs/vehicle-plane.jpg',
   'ages.js',
   'shared.js',

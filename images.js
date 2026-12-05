@@ -21,7 +21,16 @@
     { id: 'img-animal-panda', name: '吃竹子的熊貓', emoji: '🐼', cat: 'animal', src: 'images/animal-panda.png' },
     { id: 'img-vehicle-car', name: '開心小汽車', emoji: '🚗', cat: 'vehicle', src: 'images/vehicle-car.png' },
     { id: 'img-vehicle-plane', name: '飛在雲上的飛機', emoji: '✈️', cat: 'vehicle', src: 'images/vehicle-plane.png' },
+    { id: 'img-nature-house', name: '小房子和大樹', emoji: '🏡', cat: 'nature', src: 'images/nature-house.png' },
+    { id: 'img-nature-rainbow', name: '彩虹和花朵', emoji: '🌈', cat: 'nature', src: 'images/nature-rainbow.png' },
+    { id: 'img-nature-beach', name: '海邊沙堡', emoji: '🏖️', cat: 'nature', src: 'images/nature-beach.png' },
+    { id: 'img-fantasy-dragon', name: '微笑小龍', emoji: '🐲', cat: 'fantasy', src: 'images/fantasy-dragon.png' },
+    { id: 'img-fantasy-fairy', name: '魔法小仙子', emoji: '🧚', cat: 'fantasy', src: 'images/fantasy-fairy.png' },
+    { id: 'img-fantasy-unicorn', name: '可愛獨角獸', emoji: '🦄', cat: 'fantasy', src: 'images/fantasy-unicorn.png' },
     // 4–6 歲：細節適中
+    { id: 'img-mid-zoo', name: '動物園好朋友', emoji: '🦁', cat: 'animal', src: 'images/mid-zoo.png' },
+    { id: 'img-mid-playground', name: '公園遊樂場', emoji: '🛝', cat: 'people', src: 'images/mid-playground.png' },
+    { id: 'img-mid-firetruck', name: '消防車和巴士', emoji: '🚒', cat: 'vehicle', src: 'images/mid-firetruck.png' },
     { id: 'img-mid-mermaid', name: '貝殼小美人魚', emoji: '🧜‍♀️', src: 'images/mid-mermaid.png' },
     // 7 歲以上：精緻細節版
     { id: 'img-hard-star', name: '星夜公主', emoji: '🌙', src: 'images/princess-hard-star.png' },
