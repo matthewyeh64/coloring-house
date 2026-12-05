@@ -52,9 +52,9 @@
   let linkSeen = []; // 已經出過的配對，同一輪遊戲不重複
 
   const SOUNDS = [
-    { e: '🐶', n: '小狗', s: '汪汪汪' }, { e: '🐱', n: '小貓', s: '喵喵喵' }, { e: '🐮', n: '乳牛', s: '哞哞哞' },
-    { e: '🐷', n: '小豬', s: '哼哼哼' }, { e: '🐥', n: '小雞', s: '啾啾啾' }, { e: '🐸', n: '青蛙', s: '呱呱呱' },
-    { e: '🐑', n: '綿羊', s: '咩咩咩' }, { e: '🦆', n: '鴨子', s: '嘎嘎嘎' }
+    { e: '🐶', n: '小狗', f: 'dog' }, { e: '🐱', n: '小貓', f: 'cat' }, { e: '🐮', n: '乳牛', f: 'cow' },
+    { e: '🐷', n: '小豬', f: 'pig' }, { e: '🐓', n: '公雞', f: 'rooster' }, { e: '🐸', n: '青蛙', f: 'frog' },
+    { e: '🐑', n: '綿羊', f: 'sheep' }, { e: '🦆', n: '鴨子', f: 'duck' }, { e: '🐴', n: '馬', f: 'horse' }
   ];
 
   const GROUPS = [
@@ -333,7 +333,7 @@
             <span class="m-emoji">📒</span><span class="m-name">貼紙簿</span><span class="m-sub">${state.stickers.length} / ${STICKERS.length}</span>
           </button>
         </div>
-        <div class="menu-footer"><a href="index.html">🎨 去著色畫畫</a></div>
+        <div class="menu-footer"><a href="index.html">🎨 去著色畫畫</a> <a class="credit" href="audio/CREDITS.txt">聲音來源</a></div>
       </div>`;
     stage.querySelectorAll('.menu-card').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -381,8 +381,8 @@
           <div class="options ${q.layout}">${q.opts.map((o) => `<button class="opt ${o.cls || ''}" type="button" aria-label="選項">${o.h}</button>`).join('')}</div>
           ${dotsHtml(total, r)}
         </div>`;
-      if (q.say) later(() => speak(q.say), 120);
-      $('.t-speak').addEventListener('click', () => { sndTap(); speak(q.say); });
+      if (q.autoplay) later(q.autoplay, 300); else if (q.say) later(() => speak(q.say), 120);
+      $('.t-speak').addEventListener('click', () => { sndTap(); if (q.replay) q.replay(); else speak(q.say); });
 
       let done = false;
       stage.querySelectorAll('.opt').forEach((btn, i) => {
@@ -880,17 +880,21 @@
 
   // ---------- 誰在叫 ----------
   function startSound() {
+    const play = (t) => (window.GH ? GH.playFile(`audio/animals/${t.f}.mp3`) : null);
     quiz('🔊 誰在叫', 5, (r) => {
       const count = r < 2 ? 3 : 4;
       const pool = shuffle(SOUNDS).slice(0, count);
       const target = pool[0];
       return {
         head: '<div class="t-text">是誰在叫？</div>',
-        say: `${target.s}。${target.s}`,
+        say: '',
+        replay: () => play(target),
+        autoplay: () => play(target),
         layout: layoutFor(count),
         opts: shuffle(pool).map((o) => ({ h: o.e, ok: o === target })),
-        praise: `答對了，是${target.n}，${target.s}`,
-        delay: 2400,
+        praise: `答對了，是${target.n}`,
+        after: () => later(() => play(target), 1300),
+        delay: 3200,
         wrong: '再聽聽看'
       };
     }, '你都認得出來！', startSound);

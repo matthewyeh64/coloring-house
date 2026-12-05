@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v14';
+const CACHE = 'coloring-house-v15';
 const ASSETS = [
   './',
   'index.html',
@@ -51,7 +51,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((c) => c.addAll(ASSETS).then(() =>
       fetch('audio/manifest.json').then((r) => r.json()).then((m) =>
-        c.addAll(['audio/manifest.json', ...Object.values(m).map((f) => 'audio/' + f)])).catch(() => {}))
+        c.addAll(['audio/manifest.json', ...Object.values(m).map((f) => 'audio/' + f),
+          ...['dog', 'cat', 'cow', 'pig', 'frog', 'sheep', 'duck', 'rooster', 'horse'].map((a) => 'audio/animals/' + a + '.mp3')])).catch(() => {}))
     ).then(() => self.skipWaiting())
   );
 });

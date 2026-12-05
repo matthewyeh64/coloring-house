@@ -510,3 +510,5 @@ html, body {
 .simon { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: clamp(10px, 2vmin, 22px); }
 .pad { border: 6px solid #fff; border-radius: 36px; background: var(--pc); opacity: .55; box-shadow: var(--shadow); cursor: pointer; touch-action: none; min-height: 0; transition: opacity .1s, transform .1s; }
 .pad.lit { opacity: 1; transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,255,255,.9), var(--shadow); }
+
+.menu-footer a.credit { font-size: 14px; border-width: 2px; padding: 4px 14px; margin-left: 8px; opacity: .7; }

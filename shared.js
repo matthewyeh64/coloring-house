@@ -189,6 +189,26 @@
     };
     if (manifest) go(); else loadManifest().then(go);
   };
+  // 播放一個音檔 (動物叫聲等)，可被 stopSpeak 打斷
+  GH.playFile = function (url) {
+    if (!GH.soundOn()) return;
+    const ac = getCtx();
+    if (!ac) return;
+    const my = ++speakSeq;
+    stopClips();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (!buffers['file:' + url]) {
+      buffers['file:' + url] = fetch(url).then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)));
+    }
+    buffers['file:' + url].then((buf) => {
+      if (my !== speakSeq) return;
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.connect(ac.destination);
+      src.start();
+      active.push(src);
+    }).catch(() => { delete buffers['file:' + url]; });
+  };
   GH.stopSpeak = () => { speakSeq++; stopClips(); if (window.speechSynthesis) speechSynthesis.cancel(); };
 
   // ---------- 年齡選擇畫面 ----------
