@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="童話著色屋">
+  <meta name="theme-color" content="#FF8C42">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>小小益智樂園 🎮</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <button id="btn-home" class="round-btn" type="button" aria-label="回首頁">🏠</button>
+      <div id="title" class="title">小小益智樂園</div>
+      <div class="bar-right">
+        <span id="stars" class="stars" aria-label="獲得的星星">⭐ 0</span>
+        <button id="btn-music" class="round-btn" type="button" aria-label="背景音樂開關">🎶</button>
+        <button id="btn-sound" class="round-btn" type="button" aria-label="聲音開關">🔊</button>
+      </div>
+    </header>
+    <main id="stage" class="stage"></main>
+  </div>
+
+  <!-- 過關畫面 -->
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <div class="overlay-emoji" id="ov-emoji">🎉</div>
+      <div class="overlay-text" id="ov-text">好棒喔！</div>
+      <div class="overlay-actions">
+        <button id="ov-again" class="big-btn go" type="button"><span>▶️</span><small>再玩一次</small></button>
+        <button id="ov-home" class="big-btn" type="button"><span>🏠</span><small>回首頁</small></button>
+      </div>
+    </div>
+  </div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v6';
+const CACHE = 'coloring-house-v8';
 const ASSETS = [
   './',
   'index.html',
@@ -7,6 +7,19 @@ const ASSETS = [
   'app.js',
   'templates.js',
   'princesses.js',
+  'images.js',
+  'game.html',
+  'game.css',
+  'game.js',
+  'images/princess-garden.png',
+  'images/princess-star.png',
+  'images/princess-forest.png',
+  'images/princess-sea.png',
+  'images/princess-castle.png',
+  'images/princess-hard-garden.png',
+  'images/princess-hard-star.png',
+  'images/princess-hard-castle.png',
+  'ages.js',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',

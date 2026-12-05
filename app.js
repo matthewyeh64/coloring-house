@@ -71,6 +71,7 @@
     brushSize: 30,
     stayInside: true,
     soundOn: true,
+    age: '1', // 圖案年齡層：1 | 2 | 3 | all
     currentTemplateId: window.COLORING_TEMPLATES[0].id,
     isDrawing: false,
     activePointerId: null,
@@ -318,6 +319,27 @@
       outlineCtx.drawImage(tpl.customOutlineCanvas, 0, 0);
       buildOutlineBinaryFromCanvas();
       return Promise.resolve();
+    }
+
+    // 圖片檔圖案 (AI 生成的線稿)
+    if (tpl.src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          outlineCtx.fillStyle = '#FFFFFF';
+          outlineCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+          outlineCtx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
+          whiteToTransparentOutline();
+          resolve();
+        };
+        img.onerror = () => {
+          outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          buildOutlineBinaryFromCanvas();
+          resolve();
+        };
+        img.src = tpl.src;
+      });
     }
 
     return new Promise((resolve) => {
@@ -873,7 +895,10 @@
   // --- 換圖案彈窗 ---
   function renderTemplateGallery() {
     templatesGrid.innerHTML = '';
-    getAllTemplates().forEach(tpl => {
+    syncAgeTabs();
+    getAllTemplates()
+      .filter(tpl => tpl.age === undefined || tpl.age === 0 || state.age === 'all' || String(tpl.age) === state.age)
+      .forEach(tpl => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'template-card' + (tpl.id === state.currentTemplateId ? ' active' : '');
@@ -921,6 +946,26 @@
       templatesGrid.appendChild(card);
     });
   }
+
+  // --- 年齡層分頁：切換時順便套用適合的筆刷大小 ---
+  const ageTabs = document.getElementById('age-tabs');
+  function syncAgeTabs() {
+    ageTabs.querySelectorAll('.age-tab').forEach(b => b.classList.toggle('active', b.dataset.age === state.age));
+  }
+  ageTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('.age-tab');
+    if (!b) return;
+    state.age = b.dataset.age;
+    const sizeByAge = { '1': 54, '2': 30, '3': 14 };
+    if (sizeByAge[state.age]) {
+      state.brushSize = sizeByAge[state.age];
+      if (state.age === '1') state.stayInside = true;
+      syncUIWithState();
+    }
+    playPopSound();
+    renderTemplateGallery();
+    saveSettings();
+  });
 
   btnTemplates.addEventListener('click', () => {
     renderTemplateGallery();
@@ -1208,6 +1253,7 @@
         brushSize: state.brushSize,
         stayInside: state.stayInside,
         soundOn: state.soundOn,
+        age: state.age,
         templateId: state.currentTemplateId
       }));
     } catch (_) { /* 私密瀏覽模式可能不能存 */ }
@@ -1222,6 +1268,7 @@
       if ([14, 30, 54].includes(s.brushSize)) state.brushSize = s.brushSize;
       if (typeof s.stayInside === 'boolean') state.stayInside = s.stayInside;
       if (typeof s.soundOn === 'boolean') state.soundOn = s.soundOn;
+      if (['1', '2', '3', 'all'].includes(String(s.age))) state.age = String(s.age);
       // 匯入的圖案稍後才會還原；找不到時 loadTemplate 會自動改用第一張
       if (typeof s.templateId === 'string') state.currentTemplateId = s.templateId;
     } catch (_) { /* 忽略壞掉的設定 */ }
