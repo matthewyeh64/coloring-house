@@ -52,6 +52,8 @@
           <span class="btn-label">存起來</span>
         </button>
 
+        <span id="age-chip-slot"></span>
+
         <a id="btn-game" class="pill-btn btn-game" href="game.html" aria-label="去玩益智遊戲">
           <span class="btn-icon">🎮</span>
           <span class="btn-label">遊戲</span>
@@ -119,6 +121,10 @@
 
       <!-- 顏色選擇盤 -->
       <aside class="palette-panel" aria-label="選擇顏色">
+        <div class="palette-tabs" id="palette-tabs">
+          <button class="ptab active" data-set="basic" type="button" aria-label="一般顏色">🎨</button>
+          <button class="ptab" data-set="shiny" type="button" aria-label="閃亮顏色">✨</button>
+        </div>
         <div class="color-grid" id="color-grid"></div>
       </aside>
     </main>
@@ -168,6 +174,8 @@
   <script src="princesses.js"></script>
   <script src="images.js"></script>
   <script src="ages.js"></script>
+  <script src="sparkle.js"></script>
+  <script src="shared.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -5,25 +5,71 @@
   const THINGS = [
     { e: '🐶', n: '小狗' }, { e: '🐱', n: '小貓' }, { e: '🐰', n: '兔子' }, { e: '🐻', n: '小熊' },
     { e: '🐼', n: '熊貓' }, { e: '🐸', n: '青蛙' }, { e: '🐥', n: '小雞' }, { e: '🐷', n: '小豬' },
-    { e: '🐮', n: '乳牛' }, { e: '🐵', n: '猴子' }, { e: '🍎', n: '蘋果' }, { e: '🍌', n: '香蕉' },
-    { e: '🍓', n: '草莓' }, { e: '🍇', n: '葡萄' }, { e: '🚗', n: '汽車' }, { e: '🚌', n: '公車' },
-    { e: '✈️', n: '飛機' }, { e: '🌞', n: '太陽' }, { e: '⭐', n: '星星' }, { e: '🌈', n: '彩虹' },
-    { e: '🎈', n: '氣球' }, { e: '🦋', n: '蝴蝶' }
+    { e: '🐮', n: '乳牛' }, { e: '🐵', n: '猴子' }, { e: '🦁', n: '獅子' }, { e: '🐘', n: '大象' },
+    { e: '🍎', n: '蘋果' }, { e: '🍌', n: '香蕉' }, { e: '🍓', n: '草莓' }, { e: '🍇', n: '葡萄' },
+    { e: '🍊', n: '橘子' }, { e: '🍉', n: '西瓜' }, { e: '🍑', n: '水蜜桃' }, { e: '🍒', n: '櫻桃' },
+    { e: '🚗', n: '汽車' }, { e: '🚌', n: '公車' }, { e: '🚲', n: '腳踏車' }, { e: '✈️', n: '飛機' },
+    { e: '🚂', n: '火車' }, { e: '🚁', n: '直升機' }, { e: '🚢', n: '輪船' }, { e: '🚀', n: '火箭' },
+    { e: '🌞', n: '太陽' }, { e: '⭐', n: '星星' }, { e: '🌈', n: '彩虹' }, { e: '🎈', n: '氣球' },
+    { e: '🦋', n: '蝴蝶' }, { e: '🍦', n: '冰淇淋' }, { e: '🍪', n: '餅乾' }, { e: '🍩', n: '甜甜圈' },
+    { e: '🍰', n: '蛋糕' }, { e: '🍕', n: '披薩' }, { e: '🍔', n: '漢堡' }, { e: '🌙', n: '月亮' }
+  ];
+  const NAME = Object.fromEntries(THINGS.map((t) => [t.e, t.n]));
+  const byE = (list) => list.map((e) => ({ e, n: NAME[e] }));
+
+  // 簡單好認的一組，給年紀小的玩 (只放最常見的)
+  const EASY = byE(['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐥', '🐷', '🐮', '🍎', '🍌', '🍓', '🍇', '🚗', '🚌', '✈️', '🌞', '⭐', '🌈', '🎈', '🦋']);
+
+  const CATS = [
+    { k: 'animal', n: '動物', e: '🐾', items: ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮', '🐵', '🦁', '🐘'] },
+    { k: 'fruit', n: '水果', e: '🍎', items: ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍑', '🍒'] },
+    { k: 'vehicle', n: '交通工具', e: '🚗', items: ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁', '🚢', '🚀'] },
+    { k: 'sweet', n: '點心', e: '🍰', items: ['🍦', '🍪', '🍩', '🍰', '🍕', '🍔'] },
+    { k: 'sky', n: '天空', e: '☁️', items: ['🌞', '⭐', '🌈', '🌙'] }
   ];
 
   const COLORS = [
     { c: '#FF3B30', n: '紅色' }, { c: '#FFD60A', n: '黃色' }, { c: '#34C759', n: '綠色' },
-    { c: '#2E9BF0', n: '藍色' }, { c: '#FF9500', n: '橘色' }, { c: '#AF52DE', n: '紫色' }
+    { c: '#2E9BF0', n: '藍色' }, { c: '#FF9500', n: '橘色' }, { c: '#AF52DE', n: '紫色' },
+    { c: '#FF7EB6', n: '粉紅色' }, { c: '#FFFFFF', n: '白色' }, { c: '#222222', n: '黑色' }, { c: '#8D8D93', n: '灰色' }
+  ];
+  const C = Object.fromEntries(COLORS.map((c) => [c.n, c]));
+  const MIXES = [
+    { a: '紅色', b: '黃色', r: '橘色' }, { a: '藍色', b: '黃色', r: '綠色' }, { a: '紅色', b: '藍色', r: '紫色' },
+    { a: '紅色', b: '白色', r: '粉紅色' }, { a: '黑色', b: '白色', r: '灰色' }
   ];
 
   const LINKS = [
-    { a: '🐶', b: '🦴', say: '小狗愛吃骨頭' },
-    { a: '🐱', b: '🐟', say: '小貓愛吃魚' },
-    { a: '🐰', b: '🥕', say: '兔子愛吃紅蘿蔔' },
-    { a: '🐵', b: '🍌', say: '猴子愛吃香蕉' },
-    { a: '🐻', b: '🍯', say: '小熊愛吃蜂蜜' },
-    { a: '🐦', b: '🪺', say: '小鳥住在鳥巢' }
+    { a: '🐶', b: '🦴', say: '小狗愛吃骨頭' }, { a: '🐱', b: '🐟', say: '小貓愛吃魚' },
+    { a: '🐰', b: '🥕', say: '兔子愛吃紅蘿蔔' }, { a: '🐵', b: '🍌', say: '猴子愛吃香蕉' },
+    { a: '🐻', b: '🍯', say: '小熊愛吃蜂蜜' }, { a: '🐦', b: '🪺', say: '小鳥住在鳥巢' },
+    { a: '🐝', b: '🌻', say: '蜜蜂愛找花' }, { a: '🐭', b: '🧀', say: '老鼠愛吃起司' }
   ];
+
+  const SOUNDS = [
+    { e: '🐶', n: '小狗', s: '汪汪汪' }, { e: '🐱', n: '小貓', s: '喵喵喵' }, { e: '🐮', n: '乳牛', s: '哞哞哞' },
+    { e: '🐷', n: '小豬', s: '哼哼哼' }, { e: '🐥', n: '小雞', s: '啾啾啾' }, { e: '🐸', n: '青蛙', s: '呱呱呱' },
+    { e: '🐑', n: '綿羊', s: '咩咩咩' }, { e: '🦆', n: '鴨子', s: '嘎嘎嘎' }
+  ];
+
+  const GROUPS = [
+    ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮'],
+    ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉'],
+    ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁'],
+    ['🌞', '⭐', '🌙', '☁️', '🌈', '❄️']
+  ];
+  const SIMILAR = [['🍎', '🍅'], ['😀', '😃'], ['🐶', '🐕'], ['🐱', '😺'], ['🍓', '🍒'], ['🌞', '🌝'], ['🍊', '🍑'], ['🐰', '🐇'], ['🦋', '🐝'], ['⭐', '🌟']];
+
+  const ZH_CHARS = [
+    { c: '大', s: '大象的大' }, { c: '小', s: '小鳥的小' }, { c: '山', s: '高山的山' }, { c: '水', s: '喝水的水' },
+    { c: '火', s: '火車的火' }, { c: '日', s: '太陽的日' }, { c: '月', s: '月亮的月' }, { c: '人', s: '大人的人' },
+    { c: '口', s: '嘴巴的口' }, { c: '手', s: '小手的手' }, { c: '木', s: '樹木的木' }, { c: '上', s: '上面的上' },
+    { c: '下', s: '下面的下' }, { c: '中', s: '中間的中' }
+  ];
+  const CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
+
+  const STICKERS = ['🦄', '🐉', '🧚', '👑', '🏰', '🌈', '🦋', '🐬', '🦕', '🚀', '🛸', '🎠', '🎡', '🍭', '🧁', '🍩', '🐙', '🦁', '🐯', '🦊',
+    '🐧', '🦉', '🦜', '🐢', '🌻', '🌸', '🍄', '⛄', '🎀', '💎', '🔮', '🎈', '🪁', '🏆', '🥇', '🎸', '🎺', '🪄', '🐳', '🦒'];
 
   const PRAISE = ['太棒了！', '好厲害！', '答對了！', '你好聰明！', '耶！'];
 
@@ -34,6 +80,7 @@
   const starsEl = $('#stars');
   const soundBtn = $('#btn-sound');
   const overlay = $('#overlay');
+  const GH = window.GH;
 
   const shuffle = (arr) => {
     const a = arr.slice();
@@ -44,14 +91,49 @@
     return a;
   };
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const lvl = () => Number((GH && GH.age) || 1);
+  const speak = (t, o) => { if (GH) GH.speak(t, o); };
+  const byLvl = (a, b, c) => [null, a, b, c][lvl()];
 
   const state = {
     sound: localStorage.getItem('gh-sound') !== '0',
     stars: Number(localStorage.getItem('gh-stars') || 0),
     music: localStorage.getItem('gh-music') === '1',
+    stickers: [],
     onAgain: null,
-    cleanup: null // 離開遊戲時要清掉的計時器
+    cleanup: null
   };
+  try {
+    const s = JSON.parse(localStorage.getItem('gh-stickers') || '[]');
+    if (Array.isArray(s)) state.stickers = s.filter((x) => STICKERS.includes(x));
+  } catch (_) { /* 忽略 */ }
+
+  // 計時器統一管理：離開遊戲時一次清掉，避免回到選單還有舊計時器亂跑
+  const timers = new Set();
+  const intervals = new Set();
+  const resizers = new Set();
+  function later(fn, ms) {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+    timers.add(id);
+    return id;
+  }
+  function every(fn, ms) {
+    const id = setInterval(fn, ms);
+    intervals.add(id);
+    return id;
+  }
+  const onResize = (fn) => resizers.add(fn);
+  window.addEventListener('resize', () => resizers.forEach((fn) => fn()));
+  window.addEventListener('orientationchange', () => later(() => resizers.forEach((fn) => fn()), 300));
+
+  function leaveGame() {
+    timers.forEach(clearTimeout); timers.clear();
+    intervals.forEach(clearInterval); intervals.clear();
+    resizers.clear();
+    if (state.cleanup) { state.cleanup(); state.cleanup = null; }
+    if (GH) GH.stopSpeak();
+  }
 
   function renderStars() { starsEl.textContent = `⭐ ${state.stars}`; }
   renderStars();
@@ -69,37 +151,40 @@
     renderMusicBtn();
     if (state.music) { startMusic(); sndMagic(); } else stopMusic();
   });
-  // 瀏覽器要求先有點擊才能出聲：第一次碰螢幕時才開始播放已記住的音樂
   document.addEventListener('pointerdown', () => { if (state.music) startMusic(); }, { once: true });
 
   soundBtn.addEventListener('click', () => {
     state.sound = !state.sound;
     localStorage.setItem('gh-sound', state.sound ? '1' : '0');
     soundBtn.textContent = state.sound ? '🔊' : '🔇';
-    if (!state.sound && window.speechSynthesis) speechSynthesis.cancel();
-    else tone(660, 0.1);
+    if (!state.sound) { if (GH) GH.stopSpeak(); } else tone(660, 0.1);
   });
 
   // ---------- 聲音 ----------
   let audioCtx = null;
+  function ctx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
   function tone(freq, dur = 0.12, type = 'sine', vol = 0.12, delay = 0) {
     if (!state.sound) return;
     try {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const t0 = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
+      const ac = ctx();
+      if (!ac) return;
+      const t0 = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, t0);
       g.gain.setValueAtTime(vol, t0);
       g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
       osc.connect(g);
-      g.connect(audioCtx.destination);
+      g.connect(ac.destination);
       osc.start(t0);
       osc.stop(t0 + dur);
     } catch (_) { /* 忽略 */ }
@@ -108,37 +193,31 @@
   const sndGood = () => { tone(523, 0.1, 'triangle', 0.14); tone(659, 0.1, 'triangle', 0.14, 0.09); tone(784, 0.18, 'triangle', 0.14, 0.18); };
   const sndBad = () => { tone(260, 0.16, 'sine', 0.1); tone(220, 0.2, 'sine', 0.1, 0.13); };
   const sndWin = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.15, i * 0.13));
+  const sndMagic = () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.12, 'sine', 0.08, i * 0.06));
 
-  // 泡泡「啵」聲：短促的噪音 + 上揚音
   function sndPop() {
     if (!state.sound) return;
     try {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-      }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const len = Math.floor(audioCtx.sampleRate * 0.07);
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const ac = ctx();
+      if (!ac) return;
+      const len = Math.floor(ac.sampleRate * 0.07);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      const src = audioCtx.createBufferSource();
+      const src = ac.createBufferSource();
       src.buffer = buf;
-      const filt = audioCtx.createBiquadFilter();
+      const filt = ac.createBiquadFilter();
       filt.type = 'bandpass';
       filt.frequency.value = 900 + Math.random() * 900;
-      const g = audioCtx.createGain();
+      const g = ac.createGain();
       g.gain.value = 0.5;
-      src.connect(filt); filt.connect(g); g.connect(audioCtx.destination);
+      src.connect(filt); filt.connect(g); g.connect(ac.destination);
       src.start();
     } catch (_) { /* 忽略 */ }
     tone(500 + Math.random() * 500, 0.08, 'sine', 0.08);
   }
-  const sndMagic = () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.12, 'sine', 0.08, i * 0.06));
-  const sndWhoosh = () => { tone(300, 0.18, 'sine', 0.06); tone(450, 0.18, 'sine', 0.05, 0.05); };
 
-  // ---------- 背景音樂 (輕柔搖籃曲，用合成器彈奏) ----------
+  // ---------- 背景音樂 (輕柔搖籃曲) ----------
   const MELODY = [
     262, 262, 392, 392, 440, 440, 392, 0, 349, 349, 330, 330, 294, 294, 262, 0,
     392, 392, 349, 349, 330, 330, 294, 0, 392, 392, 349, 349, 330, 330, 294, 0,
@@ -157,28 +236,13 @@
       }
     }, 480);
   }
-  function stopMusic() {
-    clearInterval(musicTimer);
-    musicTimer = null;
-  }
+  function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopMusic();
     else if (state.music) startMusic();
   });
 
-  function speak(text) {
-    if (!state.sound || !window.speechSynthesis) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-TW';
-      u.rate = 0.85;
-      u.pitch = 1.25;
-      speechSynthesis.speak(u);
-    } catch (_) { /* 忽略 */ }
-  }
-
-  // ---------- 慶祝 ----------
+  // ---------- 慶祝與貼紙 ----------
   function confetti() {
     const box = $('#confetti');
     const icons = ['🎉', '⭐', '💖', '🌈', '🎈', '✨'];
@@ -194,17 +258,31 @@
     }
   }
 
+  function giveSticker() {
+    const left = STICKERS.filter((s) => !state.stickers.includes(s));
+    if (!left.length) return null;
+    const s = pick(left);
+    state.stickers.push(s);
+    try { localStorage.setItem('gh-stickers', JSON.stringify(state.stickers)); } catch (_) { /* 忽略 */ }
+    return s;
+  }
+
   function win(text, again) {
+    if (!overlay.classList.contains('hidden')) return; // 避免重複過關
     state.stars += 1;
-    localStorage.setItem('gh-stars', String(state.stars));
+    try { localStorage.setItem('gh-stars', String(state.stars)); } catch (_) { /* 忽略 */ }
     renderStars();
     state.onAgain = again;
+    const st = giveSticker();
     $('#ov-text').textContent = text;
     $('#ov-emoji').textContent = pick(['🎉', '🌟', '🏆', '🥳']);
+    $('#ov-sticker').innerHTML = st
+      ? `<span class="st-new">${st}</span><small>得到新貼紙！</small>`
+      : '<small>貼紙都收集完了，好厲害！</small>';
     overlay.classList.remove('hidden');
     confetti();
     sndWin();
-    speak(text);
+    speak(st ? `${text}你得到一張新貼紙！` : text);
   }
 
   $('#ov-again').addEventListener('click', () => {
@@ -217,50 +295,126 @@
 
   // ---------- 首頁 ----------
   const GAMES = [
-    { k: 'memory', e: '🃏', n: '配對', sub: '找一樣的', bg: 'linear-gradient(160deg,#FF8FB1,#FF5C8A)', go: () => startMemory(0) },
-    { k: 'find', e: '🔍', n: '找一找', sub: '哪一個一樣？', bg: 'linear-gradient(160deg,#5FD0FF,#2E9BF0)', go: () => startFind() },
-    { k: 'link', e: '🔗', n: '連連看', sub: '牠愛吃什麼？', bg: 'linear-gradient(160deg,#8EE06B,#3DB860)', go: () => startLink(0) },
-    { k: 'count', e: '🔢', n: '數一數', sub: '有幾個？', bg: 'linear-gradient(160deg,#FFC857,#FF9F1C)', go: () => startCount() },
-    { k: 'shadow', e: '👤', n: '影子配對', sub: '誰的影子？', bg: 'linear-gradient(160deg,#9D8CFF,#6C5CE7)', go: () => startShadow() },
-    { k: 'odd', e: '🧐', n: '找不一樣', sub: '哪一個不同？', bg: 'linear-gradient(160deg,#FF9A8B,#FF6A6A)', go: () => startOdd() },
-    { k: 'sound', e: '🔊', n: '誰在叫', sub: '聽聲音猜動物', bg: 'linear-gradient(160deg,#6EE7B7,#10B981)', go: () => startSound() },
-    { k: 'bubble', e: '🫧', n: '戳泡泡', sub: '點一點啵！', bg: 'linear-gradient(160deg,#7DD3FC,#3B82F6)', go: () => startBubbles() }
+    { k: 'memory', e: '🃏', n: '配對', sub: '找一樣的', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FF8FB1,#FF5C8A)', go: () => startMemory(0) },
+    { k: 'link', e: '🔗', n: '連連看', sub: '牠愛吃什麼？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#8EE06B,#3DB860)', go: () => startLink(0) },
+    { k: 'puzzle', e: '🧩', n: '拼圖', sub: '把圖拼起來', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFB86B,#FF8A3D)', go: () => startPuzzle() },
+    { k: 'whack', e: '🐹', n: '打地鼠', sub: '快點打牠！', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#C9A27A,#8D6A45)', go: () => startWhack() },
+    { k: 'piano', e: '🎹', n: '小鋼琴', sub: '彈出音樂', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#B79CFF,#7C5CFA)', go: () => startPiano() },
+    { k: 'count', e: '🔢', n: '數一數', sub: '有幾個？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFC857,#FF9F1C)', go: () => startCount() },
+    { k: 'abc', e: '🔤', n: '認一認', sub: () => byLvl('數字', '字母', '國字'), ages: [1, 2, 3], bg: 'linear-gradient(160deg,#7BE0D0,#1FB5A0)', go: () => startAbc() },
+    { k: 'shadow', e: '👤', n: '影子配對', sub: '誰的影子？', ages: [1, 2], bg: 'linear-gradient(160deg,#9D8CFF,#6C5CE7)', go: () => startShadow() },
+    { k: 'odd', e: '🧐', n: '找不一樣', sub: '哪一個不同？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FF9A8B,#FF6A6A)', go: () => startOdd() },
+    { k: 'sound', e: '🔊', n: '誰在叫', sub: '聽聲音猜動物', ages: [1, 2], bg: 'linear-gradient(160deg,#6EE7B7,#10B981)', go: () => startSound() },
+    { k: 'bubble', e: '🫧', n: '戳泡泡', sub: '點一點啵！', ages: [1, 2], bg: 'linear-gradient(160deg,#7DD3FC,#3B82F6)', go: () => startBubbles() },
+    { k: 'sort', e: '🧺', n: '分類', sub: '放進對的籃子', ages: [2, 3], bg: 'linear-gradient(160deg,#F9A8D4,#EC4899)', go: () => startSort() },
+    { k: 'simon', e: '🔴', n: '記顏色', sub: '照順序按', ages: [2, 3], bg: 'linear-gradient(160deg,#FCA5A5,#EF4444)', go: () => startSimon() },
+    { k: 'mix', e: '🎨', n: '調顏色', sub: '兩色變新色', ages: [2, 3], bg: 'linear-gradient(160deg,#FDE68A,#F59E0B)', go: () => startMix() },
+    { k: 'math', e: '➕', n: '算一算', sub: '加加減減', ages: [2, 3], bg: 'linear-gradient(160deg,#93C5FD,#3B82F6)', go: () => startMath() }
   ];
-
-  function leaveGame() {
-    if (state.cleanup) { state.cleanup(); state.cleanup = null; }
-  }
 
   function showMenu() {
     leaveGame();
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    overlay.classList.add('hidden');
     titleEl.textContent = '小小益智樂園';
+    const L = lvl();
+    const list = GAMES.filter((g) => g.ages.includes(L));
     stage.innerHTML = `
       <div class="menu-page">
-        <div class="menu">${GAMES.map((g) => `
+        <div class="menu">${list.map((g) => `
           <button class="menu-card" data-g="${g.k}" type="button" style="background:${g.bg}">
-            <span class="m-emoji">${g.e}</span><span class="m-name">${g.n}</span><span class="m-sub">${g.sub}</span>
+            <span class="m-emoji">${g.e}</span><span class="m-name">${g.n}</span><span class="m-sub">${typeof g.sub === 'function' ? g.sub() : g.sub}</span>
           </button>`).join('')}
+          <button class="menu-card" data-g="book" type="button" style="background:linear-gradient(160deg,#FFD6A5,#FFAD5C)">
+            <span class="m-emoji">📒</span><span class="m-name">貼紙簿</span><span class="m-sub">${state.stickers.length} / ${STICKERS.length}</span>
+          </button>
         </div>
         <div class="menu-footer"><a href="index.html">🎨 去著色畫畫</a></div>
       </div>`;
     stage.querySelectorAll('.menu-card').forEach((btn) => {
       btn.addEventListener('click', () => {
         sndTap();
+        if (btn.dataset.g === 'book') return showBook();
         GAMES.find((g) => g.k === btn.dataset.g).go();
       });
     });
   }
 
-  // ---------- 遊戲 1：配對 ----------
+  function showBook() {
+    leaveGame();
+    titleEl.textContent = '📒 貼紙簿';
+    stage.innerHTML = `
+      <div class="book">
+        <div class="book-sub">玩遊戲過關就能得到貼紙！已收集 ${state.stickers.length} / ${STICKERS.length}</div>
+        <div class="book-grid">${STICKERS.map((s) => state.stickers.includes(s)
+          ? `<button class="sticker got" type="button" data-s="${s}">${s}</button>`
+          : '<div class="sticker">❔</div>').join('')}</div>
+      </div>`;
+    stage.querySelectorAll('.sticker.got').forEach((b) => b.addEventListener('click', () => {
+      b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+      sndMagic();
+    }));
+  }
+
+  // ---------- 共用：選擇題遊戲外框 ----------
+  function dotsHtml(total, done) {
+    return `<div class="dots">${Array.from({ length: total }, (_, k) => `<span class="dot${k < done ? ' done' : ''}"></span>`).join('')}</div>`;
+  }
+
+  // makeRound(r) 回傳 { head, say, mid, layout, opts:[{h, ok}], after, delay, wrong }
+  function quiz(title, total, makeRound, winText, again) {
+    leaveGame();
+    titleEl.textContent = title;
+    let r = 0;
+
+    function next() {
+      if (r >= total) { win(winText, again); return; }
+      const q = makeRound(r);
+      stage.innerHTML = `
+        <div class="find">
+          <div class="target">${q.head || ''}<button class="t-speak" type="button" aria-label="再說一次">🔊</button></div>
+          ${q.mid || ''}
+          <div class="options ${q.layout}">${q.opts.map((o) => `<button class="opt ${o.cls || ''}" type="button" aria-label="選項">${o.h}</button>`).join('')}</div>
+          ${dotsHtml(total, r)}
+        </div>`;
+      if (q.say) later(() => speak(q.say), 120);
+      $('.t-speak').addEventListener('click', () => { sndTap(); speak(q.say); });
+
+      let done = false;
+      stage.querySelectorAll('.opt').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          if (done) return;
+          if (q.opts[i].ok) {
+            done = true;
+            btn.classList.add('right');
+            sndGood();
+            if (q.praise !== null) speak(q.praise || pick(PRAISE));
+            if (q.after) q.after(btn);
+            r += 1;
+            later(next, q.delay || 1600);
+          } else {
+            btn.classList.remove('wrong');
+            void btn.offsetWidth;
+            btn.classList.add('wrong');
+            sndBad();
+            speak(q.wrong || '再找找看');
+          }
+        });
+      });
+    }
+    next();
+  }
+
+  const layoutFor = (n) => (n <= 3 ? 'n3' : n === 4 ? 'n4' : 'n6');
+
+  // ---------- 配對 ----------
   function startMemory(round) {
     leaveGame();
     titleEl.textContent = '🃏 配對';
-    const sizes = [3, 4, 6];
-    const n = sizes[Math.min(round, sizes.length - 1)];
-    const items = shuffle(THINGS).slice(0, n);
+    const sizes = byLvl([3, 4], [4, 6], [6, 8]);
+    const n = sizes[Math.min(round, 1)];
+    const items = shuffle(lvl() === 3 ? THINGS : EASY).slice(0, n);
     const cards = shuffle([...items, ...items]);
-    const cls = n === 3 ? 'c3' : n === 4 ? 'c4r2' : 'c4r3';
+    const cls = n === 3 ? 'c3' : n === 4 ? 'c4r2' : n === 6 ? 'c4r3' : 'c4r4';
 
     stage.innerHTML = `<div class="mem-grid ${cls}">${cards.map((it, i) =>
       `<button class="flip" type="button" data-i="${i}" aria-label="卡片">
@@ -282,19 +436,17 @@
         const a = first;
         first = null;
         if (cards[a].e === cards[i].e) {
-          setTimeout(() => {
+          later(() => {
             els[a].classList.add('matched');
             el.classList.add('matched');
             sndGood();
             speak(cards[i].n);
             matched += 1;
-            if (matched === n) {
-              setTimeout(() => win('全部配對成功！', () => startMemory(round + 1)), 1100);
-            }
+            if (matched === n) later(() => win('全部配對成功！', () => startMemory(round + 1)), 1100);
           }, 450);
         } else {
           lock = true;
-          setTimeout(() => {
+          later(() => {
             els[a].classList.remove('open');
             el.classList.remove('open');
             lock = false;
@@ -304,86 +456,18 @@
     });
   }
 
-  // ---------- 遊戲 2：找一找 ----------
-  function startFind() {
-    leaveGame();
-    titleEl.textContent = '🔍 找一找';
-    const TOTAL = 6;
-    let round = 0;
-
-    function next() {
-      if (round >= TOTAL) {
-        win('你找到全部了！', startFind);
-        return;
-      }
-      const isColor = round % 3 === 2;
-      const count = round < 2 ? 3 : round < 4 ? 4 : 6;
-
-      let pool, target, label, say;
-      if (isColor) {
-        pool = shuffle(COLORS).slice(0, count);
-        target = pool[0];
-        label = target.n;
-        say = `找一找，${target.n}在哪裡？`;
-      } else {
-        pool = shuffle(THINGS).slice(0, count);
-        target = pool[0];
-        label = target.n;
-        say = `找一找，${target.n}在哪裡？`;
-      }
-      const options = shuffle(pool);
-      const pic = (o) => (isColor ? `<span class="ball" style="background:${o.c}"></span>` : o.e);
-
-      stage.innerHTML = `
-        <div class="find">
-          <div class="target">
-            <div class="t-pic">${pic(target)}</div>
-            <div class="t-text">找一找：${label}</div>
-            <button class="t-speak" type="button" aria-label="再說一次">🔊</button>
-          </div>
-          <div class="options n${count}">${options.map((o, i) =>
-            `<button class="opt" type="button" data-i="${i}" aria-label="選項">${pic(o)}</button>`).join('')}</div>
-          <div class="dots">${Array.from({ length: TOTAL }, (_, k) => `<span class="dot${k < round ? ' done' : ''}"></span>`).join('')}</div>
-        </div>`;
-
-      speak(say);
-      $('.t-speak').addEventListener('click', () => { sndTap(); speak(say); });
-
-      let done = false;
-      stage.querySelectorAll('.opt').forEach((btn, i) => {
-        btn.addEventListener('click', () => {
-          if (done) return;
-          if (options[i] === target) {
-            done = true;
-            btn.classList.add('right');
-            sndGood();
-            speak(`${pick(PRAISE)}`);
-            round += 1;
-            setTimeout(next, 1500);
-          } else {
-            btn.classList.remove('wrong');
-            void btn.offsetWidth;
-            btn.classList.add('wrong');
-            sndBad();
-            speak('再找找看');
-          }
-        });
-      });
-    }
-    next();
-  }
-
-  // ---------- 遊戲 3：連連看 ----------
+  // ---------- 連連看 ----------
   function startLink(round) {
     leaveGame();
     titleEl.textContent = '🔗 連連看';
-    const n = round === 0 ? 3 : 4;
+    const base = byLvl(3, 3, 4);
+    const n = Math.min(5, base + (round > 0 ? 1 : 0));
     const pairs = shuffle(LINKS).slice(0, n).map((p, i) => ({ ...p, id: i }));
     const rights = shuffle(pairs);
     const lineColors = ['#FF5C8A', '#2E9BF0', '#3DB860', '#FF9500', '#AF52DE'];
 
     stage.innerHTML = `
-      <div class="link-wrap" id="lw">
+      <div class="link-wrap" id="lw" style="--ns:min(22vmin,${Math.floor(78 / n)}vh)">
         <svg class="link-svg" id="lsvg"></svg>
         <div class="col">${pairs.map((p) => `<button class="node left" type="button" data-id="${p.id}">${p.a}</button>`).join('')}</div>
         <div class="col">${rights.map((p) => `<button class="node right" type="button" data-id="${p.id}">${p.b}</button>`).join('')}</div>
@@ -391,11 +475,10 @@
 
     const wrap = $('#lw');
     const svg = $('#lsvg');
-    const nodes = [...wrap.querySelectorAll('.node')];
     const SVGNS = 'http://www.w3.org/2000/svg';
-    let connected = 0;
-    let drag = null;      // { node, line, moved }
-    let selected = null;  // 點選模式：先點左邊
+    const conns = [];
+    let drag = null;
+    let selected = null;
 
     const center = (el) => {
       const r = el.getBoundingClientRect();
@@ -412,17 +495,26 @@
       return line;
     }
 
+    // 轉直向/橫向時，重新對齊已連好的線
+    function redraw() {
+      svg.innerHTML = '';
+      conns.forEach((c) => makeLine(center(c.l), center(c.r), c.color));
+      drag = null;
+    }
+    onResize(redraw);
+
     function tryConnect(leftEl, rightEl) {
       if (leftEl.classList.contains('done') || rightEl.classList.contains('done')) return false;
       if (leftEl.dataset.id === rightEl.dataset.id) {
         const pair = pairs[Number(leftEl.dataset.id)];
-        makeLine(center(leftEl), center(rightEl), lineColors[connected % lineColors.length]);
+        const color = lineColors[conns.length % lineColors.length];
+        makeLine(center(leftEl), center(rightEl), color);
+        conns.push({ l: leftEl, r: rightEl, color });
         leftEl.classList.add('done');
         rightEl.classList.add('done');
-        connected += 1;
         sndGood();
         speak(pair.say);
-        if (connected === n) setTimeout(() => win('全部連好了！', () => startLink(round + 1)), 1800);
+        if (conns.length === n) later(() => win('全部連好了！', () => startLink(round + 1)), 1800);
         return true;
       }
       rightEl.classList.remove('wrong');
@@ -444,7 +536,6 @@
       e.preventDefault();
 
       if (node.classList.contains('right')) {
-        // 點選模式：已選了左邊，再點右邊
         if (selected) {
           const l = selected;
           clearSel();
@@ -459,7 +550,7 @@
       const from = center(node);
       const line = makeLine(from, from, '#FFB347');
       line.setAttribute('opacity', '0.8');
-      drag = { node, line, from, sx: e.clientX, sy: e.clientY, moved: false };
+      drag = { node, line, sx: e.clientX, sy: e.clientY, moved: false };
       wrap.setPointerCapture(e.pointerId);
     });
 
@@ -471,13 +562,12 @@
       if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 14) drag.moved = true;
     });
 
-    function endDrag(e) {
+    wrap.addEventListener('pointerup', (e) => {
       if (!drag) return;
       const d = drag;
       drag = null;
       d.line.remove();
       if (!d.moved) {
-        // 只是輕點：進入點選模式
         selected = d.node;
         d.node.classList.add('sel');
         return;
@@ -485,206 +575,476 @@
       const under = document.elementFromPoint(e.clientX, e.clientY);
       const target = under && under.closest('.node.right');
       if (target) tryConnect(d.node, target);
-    }
-    wrap.addEventListener('pointerup', endDrag);
+    });
     wrap.addEventListener('pointercancel', () => { if (drag) { drag.line.remove(); drag = null; } });
 
     speak('把牠和喜歡的東西連起來');
   }
 
-  // ---------- 共用：選項格子遊戲的外框 ----------
-  function dotsHtml(total, done) {
-    return `<div class="dots">${Array.from({ length: total }, (_, k) => `<span class="dot${k < done ? ' done' : ''}"></span>`).join('')}</div>`;
+  // ---------- 拼圖 ----------
+  const PUZZLE_IMGS = ['images/princess-garden.png', 'images/princess-star.png', 'images/princess-forest.png', 'images/princess-sea.png', 'images/princess-castle.png'];
+  function startPuzzle() {
+    leaveGame();
+    titleEl.textContent = '🧩 拼圖';
+    const [cols, rows] = byLvl([2, 2], [3, 2], [3, 3]);
+    const img = pick(PUZZLE_IMGS);
+    const total = cols * rows;
+    let order = shuffle(Array.from({ length: total }, (_, i) => i));
+    while (order.every((v, i) => v === i)) order = shuffle(order);
+    let sel = -1;
+    let finished = false;
+
+    stage.innerHTML = `
+      <div class="puz-page">
+        <div class="puz-hint"><img src="${img}" alt="" draggable="false"><span>拼成這樣</span></div>
+        <div class="puz-area" id="pa"><div class="puz" id="puz" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)"></div></div>
+      </div>`;
+    const area = $('#pa');
+    const box = $('#puz');
+
+    function fit() {
+      const w = area.clientWidth;
+      const h = area.clientHeight;
+      const bw = Math.min(w, h * 4 / 3);
+      box.style.width = `${Math.floor(bw)}px`;
+      box.style.height = `${Math.floor(bw * 3 / 4)}px`;
+    }
+    onResize(fit);
+
+    function render() {
+      box.innerHTML = order.map((p, pos) => {
+        const c = p % cols;
+        const r = Math.floor(p / cols);
+        const bx = cols > 1 ? (c / (cols - 1)) * 100 : 0;
+        const by = rows > 1 ? (r / (rows - 1)) * 100 : 0;
+        const ok = p === pos;
+        return `<button class="piece${pos === sel ? ' sel' : ''}${ok ? ' ok' : ''}" type="button" data-pos="${pos}" style="background-image:url(${img});background-size:${cols * 100}% ${rows * 100}%;background-position:${bx}% ${by}%"></button>`;
+      }).join('');
+    }
+    render();
+    fit();
+    later(fit, 60);
+
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('.piece');
+      if (!b || finished) return;
+      const pos = Number(b.dataset.pos);
+      if (sel === -1) {
+        sel = pos;
+        sndTap();
+        render();
+        return;
+      }
+      if (sel === pos) { sel = -1; render(); return; }
+      [order[sel], order[pos]] = [order[pos], order[sel]];
+      sel = -1;
+      sndTap();
+      render();
+      if (order.every((v, i) => v === i)) {
+        finished = true;
+        box.classList.add('solved');
+        sndGood();
+        later(() => win('拼好了！好漂亮！', startPuzzle), 1200);
+      }
+    });
+    speak('點兩塊，讓它們換位置，把圖拼起來');
   }
 
-  function bindOptions(options, isRight, onRight, wrongSay = '再找找看') {
-    let done = false;
-    stage.querySelectorAll('.opt').forEach((btn, i) => {
-      btn.addEventListener('click', () => {
-        if (done) return;
-        if (isRight(options[i])) {
-          done = true;
-          btn.classList.add('right');
-          sndGood();
-          onRight(btn);
-        } else {
-          btn.classList.remove('wrong');
-          void btn.offsetWidth;
-          btn.classList.add('wrong');
+  // ---------- 打地鼠 ----------
+  function startWhack() {
+    leaveGame();
+    titleEl.textContent = '🐹 打地鼠';
+    const L = lvl();
+    const goal = byLvl(8, 12, 15);
+    const stay = byLvl(1700, 1200, 900);
+    const gap = byLvl(1100, 850, 700);
+    const decoy = L === 3;
+    let hit = 0;
+    let finished = false;
+
+    stage.innerHTML = `
+      <div class="find">
+        <div class="whack" id="wk">${Array.from({ length: 9 }, () =>
+          '<div class="hole"><div class="mole"></div><div class="dirt"></div></div>').join('')}</div>
+        <div id="wdots"></div>
+      </div>`;
+    const holes = [...stage.querySelectorAll('.hole')];
+    const dotsEl = $('#wdots');
+    const renderDots = () => { dotsEl.innerHTML = dotsHtml(goal, hit); };
+    renderDots();
+    speak(decoy ? '打地鼠！小貓不要打喔！' : '打地鼠！');
+
+    holes.forEach((h) => {
+      const mole = h.querySelector('.mole');
+      mole.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (finished || !h.classList.contains('up')) return;
+        h.classList.remove('up');
+        if (h.dataset.kind === 'cat') {
           sndBad();
-          speak(wrongSay);
+          speak('哎呀，是小貓！');
+          return;
+        }
+        sndPop();
+        hit += 1;
+        renderDots();
+        if (hit >= goal) {
+          finished = true;
+          later(() => win('地鼠都被你打跑了！', startWhack), 600);
+        }
+      });
+    });
+
+    every(() => {
+      if (finished) return;
+      const free = holes.filter((h) => !h.classList.contains('up'));
+      if (!free.length) return;
+      const h = pick(free);
+      const isCat = decoy && Math.random() < 0.25;
+      h.dataset.kind = isCat ? 'cat' : 'mole';
+      h.querySelector('.mole').textContent = isCat ? '🐱' : '🐹';
+      h.classList.add('up');
+      later(() => h.classList.remove('up'), stay);
+    }, gap);
+  }
+
+  // ---------- 小鋼琴 ----------
+  const KEYS = [
+    { n: 'Do', f: 262, c: '#FF5C5C' }, { n: 'Re', f: 294, c: '#FF9F43' }, { n: 'Mi', f: 330, c: '#FFD93D' },
+    { n: 'Fa', f: 349, c: '#6BCB77' }, { n: 'So', f: 392, c: '#4D96FF' }, { n: 'La', f: 440, c: '#7C5CFA' },
+    { n: 'Si', f: 494, c: '#E86FD0' }, { n: 'Do', f: 523, c: '#FF5C5C' }
+  ];
+  const SONGS = [
+    { n: '小星星', seq: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] },
+    { n: '兩隻老虎', seq: [0, 1, 2, 0, 0, 1, 2, 0, 2, 3, 4, 2, 3, 4] }
+  ];
+  function startPiano() {
+    leaveGame();
+    titleEl.textContent = '🎹 小鋼琴';
+    let song = null;
+    let idx = 0;
+
+    stage.innerHTML = `
+      <div class="piano-page">
+        <div class="songs">
+          <span class="songs-label">跟著亮的鍵彈：</span>
+          ${SONGS.map((s, i) => `<button class="song-btn" type="button" data-s="${i}">🎵 ${s.n}</button>`).join('')}
+          <button class="song-btn free" type="button" data-s="-1">🎹 自由彈</button>
+        </div>
+        <div class="keys">${KEYS.map((k, i) => `<button class="key" type="button" data-k="${i}" style="--kc:${k.c}"><span>${k.n}</span></button>`).join('')}</div>
+      </div>`;
+    const keyEls = [...stage.querySelectorAll('.key')];
+
+    function glow() {
+      keyEls.forEach((k) => k.classList.remove('hint'));
+      if (song && idx < song.seq.length) keyEls[song.seq[idx]].classList.add('hint');
+    }
+
+    stage.querySelectorAll('.song-btn').forEach((b) => b.addEventListener('click', () => {
+      sndTap();
+      const s = Number(b.dataset.s);
+      song = s >= 0 ? SONGS[s] : null;
+      idx = 0;
+      stage.querySelectorAll('.song-btn').forEach((x) => x.classList.toggle('on', x === b));
+      glow();
+      if (song) speak(`我們來彈${song.n}，按亮亮的琴鍵`);
+    }));
+
+    keyEls.forEach((el, i) => {
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const k = KEYS[i];
+        tone(k.f, 0.7, 'triangle', 0.2);
+        tone(k.f * 2, 0.4, 'sine', 0.05);
+        el.classList.add('press');
+        later(() => el.classList.remove('press'), 160);
+        if (song) {
+          if (i === song.seq[idx]) {
+            idx += 1;
+            if (idx >= song.seq.length) {
+              const name = song.n;
+              song = null;
+              keyEls.forEach((x) => x.classList.remove('hint'));
+              later(() => win(`你彈完${name}了！`, startPiano), 700);
+              return;
+            }
+          }
+          glow();
         }
       });
     });
   }
 
-  // ---------- 遊戲 4：數一數 ----------
-  const NUMW = ['零', '一', '二', '三', '四', '五', '六'];
+  // ---------- 數一數 ----------
   function startCount() {
-    leaveGame();
-    titleEl.textContent = '🔢 數一數';
-    const TOTAL = 5;
-    let round = 0;
-
-    function next() {
-      if (round >= TOTAL) { win('你會數數了！', startCount); return; }
-      const max = round < 2 ? 3 : 5;
-      const n = 1 + Math.floor(Math.random() * max);
-      const it = pick(THINGS);
+    const L = lvl();
+    quiz('🔢 數一數', 5, (r) => {
+      const max = L === 1 ? (r < 2 ? 3 : 5) : L === 2 ? (r < 2 ? 5 : 7) : 10;
+      const n = rint(1, max);
+      const it = pick(L === 3 ? THINGS : EASY);
       const nums = [n];
-      while (nums.length < 3) {
-        const c = 1 + Math.floor(Math.random() * Math.max(max, 3));
+      const optN = L === 3 ? 4 : 3;
+      while (nums.length < optN) {
+        const c = rint(1, Math.max(max, 3));
         if (!nums.includes(c)) nums.push(c);
       }
-      const options = shuffle(nums);
       const say = `這裡有幾個${it.n}？`;
-
-      stage.innerHTML = `
-        <div class="find">
-          <div class="target"><div class="t-text">${say}</div><button class="t-speak" type="button" aria-label="再說一次">🔊</button></div>
-          <div class="count-area">${Array(n).fill(it.e).map((e, i) => `<span class="cnt-item" style="animation-delay:${i * 0.12}s">${e}</span>`).join('')}</div>
-          <div class="options n3 numopts">${options.map((o) =>
-            `<button class="opt num" type="button"><span class="digit">${o}</span><span class="pips">${'●'.repeat(o)}</span></button>`).join('')}</div>
-          ${dotsHtml(TOTAL, round)}
-        </div>`;
-      speak(say);
-      $('.t-speak').addEventListener('click', () => { sndTap(); speak(say); });
-      bindOptions(options, (o) => o === n, () => {
-        const counting = Array.from({ length: n }, (_, i) => NUMW[i + 1]).join('、');
-        speak(`${counting}，${NUMW[n]}個${it.n}！`);
-        round += 1;
-        setTimeout(next, 2600);
-      }, '再數數看');
-    }
-    next();
+      const size = n > 6 ? 'clamp(40px,9vmin,90px)' : n > 4 ? 'clamp(48px,12vmin,110px)' : 'clamp(60px,15vmin,140px)';
+      return {
+        head: `<div class="t-text">${say}</div>`,
+        say,
+        mid: `<div class="count-area">${Array(n).fill(it.e).map((e, i) => `<span class="cnt-item" style="animation-delay:${i * 0.1}s;font-size:${size}">${e}</span>`).join('')}</div>`,
+        layout: `${optN === 4 ? 'n4row' : 'n3'} numopts`,
+        opts: shuffle(nums).map((o) => ({ h: `<span class="digit">${o}</span>${L === 3 ? '' : `<span class="pips">${'●'.repeat(o)}</span>`}`, ok: o === n, cls: 'num' })),
+        after: () => speak(`${Array.from({ length: n }, (_, i) => CN[i + 1]).join('、')}，${CN[n]}個${it.n}！`),
+        praise: null,
+        delay: 800 + n * 520,
+        wrong: '再數數看'
+      };
+    }, '你會數數了！', startCount);
   }
 
-  // ---------- 遊戲 5：影子配對 ----------
+  // ---------- 認一認 (數字 / 字母 / 國字) ----------
+  function startAbc() {
+    const L = lvl();
+    const title = L === 1 ? '🔤 認數字' : L === 2 ? '🔤 認字母' : '🔤 認國字';
+    quiz(title, 6, () => {
+      let pool;
+      let say;
+      let target;
+      if (L === 1) {
+        pool = shuffle(Array.from({ length: 10 }, (_, i) => ({ h: String(i + 1), key: i + 1, s: `數字${CN[i + 1]}` }))).slice(0, 3);
+      } else if (L === 2) {
+        pool = shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')).slice(0, 4).map((c) => ({ h: c, key: c, s: `字母${c}` }));
+      } else {
+        pool = shuffle(ZH_CHARS).slice(0, 4).map((c) => ({ h: c.c, key: c.c, s: c.s }));
+      }
+      target = pool[0];
+      say = L === 3 ? `找一找，${target.s}` : `找一找，${target.s}在哪裡？`;
+      return {
+        head: `<div class="t-text">${L === 3 ? '找一找這個字' : `找一找：${target.h}`}</div>`,
+        say,
+        layout: layoutFor(pool.length),
+        opts: shuffle(pool).map((o) => ({ h: `<span class="glyph">${o.h}</span>`, ok: o === target })),
+        praise: L === 3 ? `對了！${target.s}` : `對了！是${target.s}`
+      };
+    }, '你認得好多！', startAbc);
+  }
+
+  // ---------- 影子配對 ----------
   function startShadow() {
-    leaveGame();
-    titleEl.textContent = '👤 影子配對';
-    const TOTAL = 5;
-    let round = 0;
-
-    function next() {
-      if (round >= TOTAL) { win('你找到所有影子了！', startShadow); return; }
-      const count = round < 2 ? 3 : 4;
-      const pool = shuffle(THINGS).slice(0, count);
+    quiz('👤 影子配對', 5, (r) => {
+      const count = r < 2 ? 3 : 4;
+      const pool = shuffle(lvl() === 1 ? EASY : THINGS).slice(0, count);
       const target = pool[0];
-      const options = shuffle(pool);
-      const say = `哪一個是${target.n}的影子？`;
-
-      stage.innerHTML = `
-        <div class="find">
-          <div class="target">
-            <div class="t-pic">${target.e}</div>
-            <div class="t-text">哪一個是影子？</div>
-            <button class="t-speak" type="button" aria-label="再說一次">🔊</button>
-          </div>
-          <div class="options n${count}">${options.map((o) => `<button class="opt" type="button"><span class="shadow">${o.e}</span></button>`).join('')}</div>
-          ${dotsHtml(TOTAL, round)}
-        </div>`;
-      speak(say);
-      $('.t-speak').addEventListener('click', () => { sndTap(); speak(say); });
-      bindOptions(options, (o) => o === target, (btn) => {
-        btn.querySelector('.shadow').classList.add('reveal');
-        speak(`對了！是${target.n}！`);
-        round += 1;
-        setTimeout(next, 1800);
-      }, '再看看');
-    }
-    next();
+      return {
+        head: `<div class="t-pic">${target.e}</div><div class="t-text">哪一個是影子？</div>`,
+        say: `哪一個是${target.n}的影子？`,
+        layout: layoutFor(count),
+        opts: shuffle(pool).map((o) => ({ h: `<span class="shadow">${o.e}</span>`, ok: o === target })),
+        after: (btn) => btn.querySelector('.shadow').classList.add('reveal'),
+        praise: `對了！是${target.n}！`,
+        delay: 1800,
+        wrong: '再看看'
+      };
+    }, '你找到所有影子了！', startShadow);
   }
 
-  // ---------- 遊戲 6：找不一樣 ----------
-  const GROUPS = [
-    ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮'],
-    ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉'],
-    ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁'],
-    ['🌞', '⭐', '🌙', '☁️', '🌈', '❄️']
-  ];
+  // ---------- 找不一樣 ----------
   function startOdd() {
-    leaveGame();
-    titleEl.textContent = '🧐 找不一樣';
-    const TOTAL = 5;
-    let round = 0;
-
-    function next() {
-      if (round >= TOTAL) { win('你的眼睛好厲害！', startOdd); return; }
-      const cells = round < 2 ? 4 : round < 4 ? 6 : 9;
-      const cls = cells === 4 ? 'odd4' : cells === 6 ? 'odd6' : 'odd9';
-      const [a, b] = shuffle(pick(GROUPS)).slice(0, 2);
-      const oddAt = Math.floor(Math.random() * cells);
-      const items = Array.from({ length: cells }, (_, i) => (i === oddAt ? b : a));
-      const say = '哪一個不一樣？';
-
-      stage.innerHTML = `
-        <div class="find">
-          <div class="target"><div class="t-text">${say}</div><button class="t-speak" type="button" aria-label="再說一次">🔊</button></div>
-          <div class="options ${cls}">${items.map((e) => `<button class="opt" type="button">${e}</button>`).join('')}</div>
-          ${dotsHtml(TOTAL, round)}
-        </div>`;
-      speak(say);
-      $('.t-speak').addEventListener('click', () => { sndTap(); speak(say); });
-      const idxs = items.map((_, i) => i);
-      bindOptions(idxs, (i) => i === oddAt, () => {
-        speak('找到了！');
-        round += 1;
-        setTimeout(next, 1500);
-      }, '再看看');
-    }
-    next();
+    quiz('🧐 找不一樣', 5, (r) => {
+      const L = lvl();
+      const cells = L === 1 ? 4 : L === 2 ? (r < 2 ? 4 : 6) : (r < 2 ? 6 : 12);
+      const cls = { 4: 'odd4', 6: 'odd6', 12: 'odd12' }[cells];
+      const [a, b] = L === 3 && r >= 1 ? shuffle(pick(SIMILAR)) : shuffle(pick(GROUPS)).slice(0, 2);
+      const oddAt = rint(0, cells - 1);
+      return {
+        head: '<div class="t-text">哪一個不一樣？</div>',
+        say: '哪一個不一樣？',
+        layout: cls,
+        opts: Array.from({ length: cells }, (_, i) => ({ h: i === oddAt ? b : a, ok: i === oddAt })),
+        praise: '找到了！',
+        wrong: '再看看'
+      };
+    }, '你的眼睛好厲害！', startOdd);
   }
 
-  // ---------- 遊戲 7：誰在叫 ----------
-  const SOUNDS = [
-    { e: '🐶', n: '小狗', s: '汪汪汪' }, { e: '🐱', n: '小貓', s: '喵喵喵' }, { e: '🐮', n: '乳牛', s: '哞哞哞' },
-    { e: '🐷', n: '小豬', s: '哼哼哼' }, { e: '🐥', n: '小雞', s: '啾啾啾' }, { e: '🐸', n: '青蛙', s: '呱呱呱' },
-    { e: '🐑', n: '綿羊', s: '咩咩咩' }, { e: '🦆', n: '鴨子', s: '嘎嘎嘎' }
-  ];
+  // ---------- 誰在叫 ----------
   function startSound() {
-    leaveGame();
-    titleEl.textContent = '🔊 誰在叫';
-    const TOTAL = 5;
-    let round = 0;
-
-    function next() {
-      if (round >= TOTAL) { win('你都認得出來！', startSound); return; }
-      const count = round < 2 ? 3 : 4;
+    quiz('🔊 誰在叫', 5, (r) => {
+      const count = r < 2 ? 3 : 4;
       const pool = shuffle(SOUNDS).slice(0, count);
       const target = pool[0];
-      const options = shuffle(pool);
-
-      stage.innerHTML = `
-        <div class="find">
-          <div class="target">
-            <button class="t-speak big" type="button" aria-label="聽聲音">🔊</button>
-            <div class="t-text">是誰在叫？</div>
-          </div>
-          <div class="options n${count}">${options.map((o) => `<button class="opt" type="button">${o.e}</button>`).join('')}</div>
-          ${dotsHtml(TOTAL, round)}
-        </div>`;
-      const play = () => speak(`${target.s}。${target.s}`);
-      setTimeout(play, 300);
-      $('.t-speak').addEventListener('click', () => { sndTap(); play(); });
-      bindOptions(options, (o) => o === target, () => {
-        speak(`答對了，是${target.n}，${target.s}`);
-        round += 1;
-        setTimeout(next, 2400);
-      }, '再聽聽看');
-    }
-    next();
+      return {
+        head: '<div class="t-text">是誰在叫？</div>',
+        say: `${target.s}。${target.s}`,
+        layout: layoutFor(count),
+        opts: shuffle(pool).map((o) => ({ h: o.e, ok: o === target })),
+        praise: `答對了，是${target.n}，${target.s}`,
+        delay: 2400,
+        wrong: '再聽聽看'
+      };
+    }, '你都認得出來！', startSound);
   }
 
-  // ---------- 遊戲 8：戳泡泡 ----------
+  // ---------- 分類 ----------
+  function startSort() {
+    const kinds = byLvl(2, 2, 3);
+    quiz('🧺 分類', 6, () => {
+      const cats = shuffle(CATS).slice(0, kinds);
+      const target = pick(cats);
+      const item = pick(target.items);
+      return {
+        head: `<div class="t-pic">${item}</div><div class="t-text">${NAME[item]}要放哪一籃？</div>`,
+        say: `${NAME[item]}，要放進哪一籃？`,
+        layout: kinds === 2 ? 'n3 basket2' : 'n3',
+        opts: cats.map((c) => ({ h: `<span class="b-e">${c.e}</span><span class="b-n">${c.n}</span>`, ok: c === target, cls: 'basket' })),
+        praise: `對了！${NAME[item]}是${target.n}`,
+        delay: 1700,
+        wrong: '再想想看'
+      };
+    }, '你很會分類！', startSort);
+  }
+
+  // ---------- 調顏色 ----------
+  function startMix() {
+    quiz('🎨 調顏色', 5, () => {
+      const m = pick(MIXES);
+      const pool = shuffle(COLORS.filter((c) => c.n !== m.r && c.n !== m.a && c.n !== m.b)).slice(0, 2);
+      const opts = shuffle([C[m.r], ...pool]);
+      const ball = (c) => `<span class="ball mini" style="background:${c.c}"></span>`;
+      return {
+        head: `${ball(C[m.a])}<span class="t-text">＋</span>${ball(C[m.b])}<span class="t-text">＝ ？</span>`,
+        say: `${m.a}加${m.b}，會變成什麼顏色？`,
+        layout: 'n3',
+        opts: opts.map((c) => ({ h: `<span class="ball" style="background:${c.c}"></span>`, ok: c.n === m.r })),
+        praise: `對了！${m.a}加${m.b}，變成${m.r}`,
+        delay: 2200,
+        wrong: '再想想看'
+      };
+    }, '你是小小調色師！', startMix);
+  }
+
+  // ---------- 算一算 ----------
+  function startMath() {
+    const L = lvl();
+    quiz('➕ 算一算', 6, (r) => {
+      const it = pick(EASY);
+      let a;
+      let b;
+      let plus = true;
+      if (L === 2) {
+        a = rint(1, 4);
+        b = rint(1, 5 - a > 0 ? 5 - a : 1);
+      } else {
+        plus = Math.random() < 0.6;
+        if (plus) { a = rint(2, 10); b = rint(1, 10); } else { a = rint(4, 12); b = rint(1, a - 1); }
+      }
+      const ans = plus ? a + b : a - b;
+      const nums = [ans];
+      while (nums.length < 3) {
+        const c = Math.max(1, ans + rint(-3, 3));
+        if (!nums.includes(c)) nums.push(c);
+      }
+      const sym = plus ? '＋' : '－';
+      const head = L === 2
+        ? `<div class="eq-pics">${it.e.repeat(a)}</div><span class="t-text">＋</span><div class="eq-pics">${it.e.repeat(b)}</div><span class="t-text">＝ ？</span>`
+        : `<div class="t-text eq">${a} ${sym} ${b} ＝ ？</div>`;
+      return {
+        head,
+        say: `${CN[a]}${plus ? '加' : '減'}${CN[b]}，等於多少？`,
+        layout: 'n3 numopts',
+        opts: shuffle(nums).map((o) => ({ h: `<span class="digit">${o}</span>`, ok: o === ans, cls: 'num' })),
+        praise: `對了！等於${CN[ans] || ans}`,
+        delay: 1800,
+        wrong: '再算算看'
+      };
+    }, '你的算術好棒！', startMath);
+  }
+
+  // ---------- 記顏色 (照順序按) ----------
+  function startSimon() {
+    leaveGame();
+    titleEl.textContent = '🔴 記顏色';
+    const goal = byLvl(3, 4, 6);
+    const pads = [
+      { c: '#FF5C5C', f: 330 }, { c: '#4D96FF', f: 392 }, { c: '#FFD93D', f: 523 }, { c: '#6BCB77', f: 262 }
+    ];
+    const seq = [];
+    let input = 0;
+    let locked = true;
+    let finished = false;
+
+    stage.innerHTML = `
+      <div class="find">
+        <div class="target"><div class="t-text" id="stxt">看仔細喔！</div></div>
+        <div class="simon">${pads.map((p, i) => `<button class="pad" type="button" data-i="${i}" style="--pc:${p.c}"></button>`).join('')}</div>
+        <div id="sdots"></div>
+      </div>`;
+    const padEls = [...stage.querySelectorAll('.pad')];
+    const txt = $('#stxt');
+    const dots = $('#sdots');
+
+    function flash(i, ms = 420) {
+      padEls[i].classList.add('lit');
+      tone(pads[i].f, 0.35, 'triangle', 0.2);
+      later(() => padEls[i].classList.remove('lit'), ms - 120);
+    }
+
+    function playSeq() {
+      locked = true;
+      input = 0;
+      txt.textContent = '看仔細喔！';
+      dots.innerHTML = dotsHtml(goal, seq.length - 1);
+      seq.forEach((p, k) => later(() => flash(p), 800 + k * 700));
+      later(() => { locked = false; txt.textContent = '換你了！'; speak('換你了'); }, 800 + seq.length * 700);
+    }
+
+    function grow() {
+      seq.push(rint(0, 3));
+      playSeq();
+    }
+
+    padEls.forEach((el, i) => el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (locked || finished) return;
+      flash(i, 300);
+      if (i === seq[input]) {
+        input += 1;
+        if (input === seq.length) {
+          locked = true;
+          if (seq.length >= goal) {
+            finished = true;
+            sndGood();
+            later(() => win('你的記憶力好棒！', startSimon), 700);
+          } else {
+            sndGood();
+            txt.textContent = '答對了！再一個';
+            later(grow, 1000);
+          }
+        }
+      } else {
+        locked = true;
+        sndBad();
+        txt.textContent = '再看一次';
+        speak('沒關係，再看一次');
+        later(playSeq, 1300);
+      }
+    }));
+
+    speak('看哪個顏色亮，等一下照順序按');
+    later(grow, 1500);
+  }
+
+  // ---------- 戳泡泡 ----------
   function startBubbles() {
     leaveGame();
     titleEl.textContent = '🫧 戳泡泡';
-    const GOAL = 10;
+    const GOAL = byLvl(8, 12, 12);
     let popped = 0;
     let finished = false;
 
-    stage.innerHTML = `<div class="find"><div class="bubble-area" id="ba"></div><div id="bdots"></div></div>`;
+    stage.innerHTML = '<div class="find"><div class="bubble-area" id="ba"></div><div id="bdots"></div></div>';
     const area = $('#ba');
     const dotsEl = $('#bdots');
     const renderDots = () => { dotsEl.innerHTML = dotsHtml(GOAL, popped); };
@@ -697,7 +1057,7 @@
       if (finished) return;
       if (area.querySelectorAll('.bubble').length >= 7) return;
       const size = 100 + Math.random() * 70;
-      const it = pick(THINGS);
+      const it = pick(EASY);
       const b = document.createElement('div');
       b.className = 'bubble';
       b.style.width = b.style.height = `${size}px`;
@@ -714,19 +1074,25 @@
         speak(it.n);
         popped += 1;
         renderDots();
-        setTimeout(() => b.remove(), 260);
+        later(() => b.remove(), 260);
         if (popped >= GOAL) {
           finished = true;
-          setTimeout(() => win('泡泡全部戳完了！', startBubbles), 700);
+          later(() => win('泡泡全部戳完了！', startBubbles), 700);
         }
       });
       b.addEventListener('animationend', () => b.remove());
       area.appendChild(b);
     }
 
-    const timer = setInterval(spawn, 750);
-    for (let i = 0; i < 3; i++) setTimeout(spawn, i * 250);
-    state.cleanup = () => { finished = true; clearInterval(timer); };
+    every(spawn, 750);
+    for (let i = 0; i < 3; i++) later(spawn, i * 250);
+    state.cleanup = () => { finished = true; };
+  }
+
+  // 年齡層換了就回到對應的選單
+  if (GH) {
+    GH.mountAgeChip($('#age-chip-slot'));
+    GH.onAge(() => showMenu());
   }
 
   showMenu();

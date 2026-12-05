@@ -3,7 +3,7 @@
 
   const CANVAS_W = 1000;
   const CANVAS_H = 750;
-  const MAX_UNDO = 20;
+  const MAX_UNDO = 10;
 
   // 14 種高飽和、適合兒童辨識的糖果色系
   const COLORS = [
@@ -79,6 +79,8 @@
     pressureScale: 1, // Apple Pencil 壓力 → 筆刷粗細倍率
     lastPenTime: 0,   // 用於手掌誤觸防護
     rainbowHue: 0,
+    special: null,
+    paletteSet: 'basic',
     regionMask: null, // Uint8Array(CANVAS_W * CANVAS_H) 用於不塗出去遮罩
     outlineBinary: null, // Uint8Array(CANVAS_W * CANVAS_H) 1=線稿牆壁, 0=可塗區域
     outlineImageData: null,
@@ -179,15 +181,39 @@
   // --- 初始化調色盤與工具 ---
   function renderPalette() {
     colorGrid.innerHTML = '';
+    document.querySelectorAll('#palette-tabs .ptab').forEach(b => {
+      b.classList.toggle('active', b.dataset.set === state.paletteSet);
+    });
+    if (state.paletteSet === 'shiny' && window.SPARKLE) {
+      window.SPARKLE.list.forEach((s) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-swatch shiny' + (state.special === s.id ? ' active' : '');
+        btn.style.backgroundImage = `url(${window.SPARKLE.swatch(s.id, 92)})`;
+        btn.style.backgroundSize = 'cover';
+        btn.setAttribute('aria-label', s.name);
+        btn.title = s.name;
+        btn.addEventListener('click', () => {
+          state.special = s.id;
+          if (state.tool === 'eraser' || state.tool === 'sparkle') selectTool('crayon');
+          document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+          btn.classList.add('active');
+          playPopSound();
+        });
+        colorGrid.appendChild(btn);
+      });
+      return;
+    }
     COLORS.forEach((c, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'color-swatch' + (c.hex === '#FFFFFF' ? ' is-white' : '') + (c.hex === state.color ? ' active' : '');
+      btn.className = 'color-swatch' + (c.hex === '#FFFFFF' ? ' is-white' : '') + (!state.special && c.hex === state.color ? ' active' : '');
       btn.style.backgroundColor = c.hex;
       btn.setAttribute('aria-label', c.name);
       btn.title = c.name;
       btn.addEventListener('click', () => {
         state.color = c.hex;
+        state.special = null;
         // 如果正在用橡皮擦，選顏色自動切回蠟筆，對小朋友更直覺！
         if (state.tool === 'eraser') {
           selectTool('crayon');
@@ -292,6 +318,7 @@
     return [...window.COLORING_TEMPLATES, ...state.customTemplates];
   }
 
+  let loadToken = 0;
   function loadTemplate(templateId) {
     // 切換前先暫存當前畫作
     if (state.booted && state.currentTemplateId) {
@@ -312,7 +339,17 @@
       paintCtx.putImageData(state.savedDrawings.get(tpl.id), 0, 0);
     }
     strokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    // 只保留目前這張圖的復原紀錄，省記憶體 (iPad 很吃記憶體)
+    for (const k of [...state.undoStacks.keys()]) {
+      if (k !== tpl.id) state.undoStacks.delete(k);
+    }
     updateUndoButton();
+
+    // 快速連續切換圖案時，只認最後一次載入的結果
+    const token = ++loadToken;
+    const isStale = () => token !== loadToken;
+    outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    state.outlineBinary = null;
 
     if (tpl.customOutlineCanvas) {
       outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
@@ -326,6 +363,7 @@
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
+          if (isStale()) return resolve();
           outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
           outlineCtx.fillStyle = '#FFFFFF';
           outlineCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
@@ -334,6 +372,7 @@
           resolve();
         };
         img.onerror = () => {
+          if (isStale()) return resolve();
           outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
           buildOutlineBinaryFromCanvas();
           resolve();
@@ -347,16 +386,18 @@
       const url = URL.createObjectURL(svgBlob);
       const img = new Image();
       img.onload = () => {
+        URL.revokeObjectURL(url);
+        if (isStale()) return resolve();
         outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
         outlineCtx.fillStyle = '#FFFFFF';
         outlineCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
         outlineCtx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
-        URL.revokeObjectURL(url);
         whiteToTransparentOutline();
         resolve();
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
+        if (isStale()) return resolve();
         outlineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
         buildOutlineBinaryFromCanvas();
         resolve();
@@ -476,7 +517,21 @@
     const bin = state.outlineBinary;
     const paintImg = paintCtx.getImageData(0, 0, CANVAS_W, CANVAS_H);
     const data = paintImg.data;
-    const [fr, fg, fb, fa] = hexToRgba(fillHex);
+    const special = state.special;
+    const [fr, fg, fb, fa] = hexToRgba(special ? '#FFFFFF' : fillHex);
+    const setPx = (p, i) => {
+      if (special) {
+        const c = window.SPARKLE.rgbAt(special, i % CANVAS_W, (i / CANVAS_W) | 0);
+        data[p] = c[0];
+        data[p + 1] = c[1];
+        data[p + 2] = c[2];
+      } else {
+        data[p] = fr;
+        data[p + 1] = fg;
+        data[p + 2] = fb;
+      }
+      data[p + 3] = fa;
+    };
 
     const sIdx = (seed.y * CANVAS_W + seed.x) * 4;
     const tr = data[sIdx];
@@ -486,6 +541,7 @@
 
     // 如果目標顏色跟目前填充色幾乎一樣，就不用重填
     if (
+      !special &&
       Math.abs(tr - fr) <= 6 &&
       Math.abs(tg - fg) <= 6 &&
       Math.abs(tb - fb) <= 6 &&
@@ -558,13 +614,7 @@
 
     // 上色 + 往黑線下方擴張 1px 消除抗鋸齒白邊
     for (let i = 0; i < filled.length; i++) {
-      if (filled[i]) {
-        const p = i * 4;
-        data[p] = fr;
-        data[p + 1] = fg;
-        data[p + 2] = fb;
-        data[p + 3] = fa;
-      }
+      if (filled[i]) setPx(i * 4, i);
     }
 
     if (bin) {
@@ -578,11 +628,7 @@
               filled[i - CANVAS_W] ||
               filled[i + CANVAS_W]
             ) {
-              const p = i * 4;
-              data[p] = fr;
-              data[p + 1] = fg;
-              data[p + 2] = fb;
-              data[p + 3] = fa;
+              setPx(i * 4, i);
             }
           }
         }
@@ -630,6 +676,25 @@
     ctx.globalAlpha = 1;
   }
 
+  // 目前的顏色：一般色是 hex，閃亮色是材質圖案
+  const patternCache = {};
+  function currentPaint() {
+    if (!state.special || !window.SPARKLE) return state.color;
+    if (!patternCache[state.special]) {
+      patternCache[state.special] = strokeCtx.createPattern(window.SPARKLE.canvas(state.special), 'repeat');
+    }
+    return patternCache[state.special];
+  }
+
+  // 閃亮色畫的時候，偶爾冒出小星星光點
+  function addGlints(x, y, size) {
+    if (!state.special || state.special === 'candy') return;
+    if (Math.random() > 0.3) return;
+    const gx = x + (Math.random() - 0.5) * size;
+    const gy = y + (Math.random() - 0.5) * size;
+    window.SPARKLE.sparkleCross(strokeCtx, gx, gy, 3 + Math.random() * Math.max(3, size * 0.18), 'rgba(255,255,255,0.95)');
+  }
+
   function drawSegmentOnBuffer(from, to) {
     const dist = Math.hypot(to.x - from.x, to.y - from.y);
     const size = state.brushSize * state.pressureScale;
@@ -655,12 +720,13 @@
       strokeCtx.lineCap = 'round';
       strokeCtx.lineJoin = 'round';
       strokeCtx.lineWidth = size;
-      strokeCtx.strokeStyle = state.color;
+      strokeCtx.strokeStyle = currentPaint();
       strokeCtx.beginPath();
       strokeCtx.moveTo(from.x, from.y);
       strokeCtx.lineTo(to.x, to.y);
       strokeCtx.stroke();
       strokeCtx.restore();
+      addGlints(to.x, to.y, size);
       return;
     }
 
@@ -670,8 +736,9 @@
         const t = i / steps;
         const x = from.x + (to.x - from.x) * t;
         const y = from.y + (to.y - from.y) * t;
-        stampCrayon(strokeCtx, x, y, radius, state.color);
+        stampCrayon(strokeCtx, x, y, radius, currentPaint());
       }
+      addGlints(to.x, to.y, size);
       return;
     }
 
@@ -712,6 +779,7 @@
   paintCanvas.addEventListener('pointerdown', (e) => {
     if (state.isDrawing) return;
     e.preventDefault();
+    if (!state.outlineBinary) return; // 圖案還在載入
 
     // 手掌防誤觸：用 Apple Pencil 時，忽略剛剛才出現的手指觸碰
     if (e.pointerType === 'pen') {
@@ -810,6 +878,7 @@
 
   btnSound.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
+    try { localStorage.setItem('gh-sound', state.soundOn ? '1' : '0'); } catch (_) {}
     btnSound.classList.toggle('active', state.soundOn);
     btnSound.setAttribute('aria-pressed', String(state.soundOn));
     btnSound.querySelector('.btn-icon').textContent = state.soundOn ? '🔊' : '🔇';
@@ -956,6 +1025,7 @@
     const b = e.target.closest('.age-tab');
     if (!b) return;
     state.age = b.dataset.age;
+    if (window.GH && GH.AGES[state.age] && GH.age !== state.age) GH.setAge(state.age);
     const sizeByAge = { '1': 54, '2': 30, '3': 14 };
     if (sizeByAge[state.age]) {
       state.brushSize = sizeByAge[state.age];
@@ -1250,6 +1320,7 @@
       localStorage.setItem(SETTINGS_KEY, JSON.stringify({
         tool: state.tool,
         color: state.color,
+        special: state.special,
         brushSize: state.brushSize,
         stayInside: state.stayInside,
         soundOn: state.soundOn,
@@ -1265,6 +1336,10 @@
       if (!s) return;
       if (['crayon', 'marker', 'watercolor', 'sparkle', 'bucket', 'eraser'].includes(s.tool)) state.tool = s.tool;
       if (COLORS.some(c => c.hex === s.color)) state.color = s.color;
+      if (s.special && window.SPARKLE && window.SPARKLE.has(s.special)) {
+        state.special = s.special;
+        state.paletteSet = 'shiny';
+      }
       if ([14, 30, 54].includes(s.brushSize)) state.brushSize = s.brushSize;
       if (typeof s.stayInside === 'boolean') state.stayInside = s.stayInside;
       if (typeof s.soundOn === 'boolean') state.soundOn = s.soundOn;
@@ -1326,8 +1401,38 @@
   }
 
   // --- 啟動應用 ---
+  document.getElementById('palette-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.ptab');
+    if (!b) return;
+    state.paletteSet = b.dataset.set;
+    renderPalette();
+    playPopSound();
+  });
+
+  // 年齡層：以共用的選擇為準（進站時選的）
+  function applyAge(a, fromPicker) {
+    state.age = a;
+    const sizeByAge = { '1': 54, '2': 30, '3': 14 };
+    if (fromPicker && sizeByAge[a]) {
+      state.brushSize = sizeByAge[a];
+      if (a === '1') state.stayInside = true;
+    }
+    if (state.booted) {
+      syncUIWithState();
+      renderTemplateGallery();
+    }
+    syncAgeTabs();
+    saveSettings();
+  }
+  if (window.GH) {
+    GH.onAge((a) => applyAge(a, true));
+    const slot = document.getElementById('age-chip-slot');
+    if (slot) GH.mountAgeChip(slot);
+  }
+
   (async function boot() {
     loadSettings();
+    if (window.GH && GH.age) state.age = GH.age;
     renderPalette();
     syncUIWithState();
     fitPaperFrame();

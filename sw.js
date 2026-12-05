@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v8';
+const CACHE = 'coloring-house-v9';
 const ASSETS = [
   './',
   'index.html',
@@ -20,6 +20,8 @@ const ASSETS = [
   'images/princess-hard-star.png',
   'images/princess-hard-castle.png',
   'ages.js',
+  'shared.js',
+  'sparkle.js',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
