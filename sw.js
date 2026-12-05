@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v11';
+const CACHE = 'coloring-house-v12';
 const ASSETS = [
   './',
   'index.html',
@@ -34,6 +34,10 @@ const ASSETS = [
   'images/thumbs/princess-sea.jpg',
   'images/thumbs/princess-star.jpg',
   'images/thumbs/toy-train.jpg',
+  'images/hard-dragon.png',
+  'images/hard-picnic.png',
+  'images/thumbs/hard-dragon.jpg',
+  'images/thumbs/hard-picnic.jpg',
   'ages.js',
   'shared.js',
   'sparkle.js',
@@ -76,3 +80,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+

@@ -1,4 +1,4 @@
-// AI 生成的著色圖 (3 歲粗線條 / 4–6 歲適中 / 7 歲以上精緻)，放在圖案清單最前面
+﻿// AI 生成的著色圖 (3 歲粗線條 / 4–6 歲適中 / 7 歲以上精緻)，放在圖案清單最前面
 (function () {
   const items = [
     { id: 'img-garden', name: '花園公主', emoji: '🌸', src: 'images/princess-garden.png' },
@@ -14,8 +14,11 @@
     // 4–6 歲：細節適中
     { id: 'img-mid-mermaid', name: '貝殼小美人魚', emoji: '🧜‍♀️', src: 'images/mid-mermaid.png' },
     // 7 歲以上：精緻細節版
-    { id: 'img-hard-star', name: '星夜公主', emoji: '🌙', src: 'images/princess-hard-star.png' }
+    { id: 'img-hard-star', name: '星夜公主', emoji: '🌙', src: 'images/princess-hard-star.png' },
+    { id: 'img-hard-dragon', name: '友善小龍與城堡', emoji: '🐉', src: 'images/hard-dragon.png' },
+    { id: 'img-hard-picnic', name: '森林動物野餐', emoji: '🧺', src: 'images/hard-picnic.png' }
   ].map((t) => ({ ...t, thumbUrl: t.src.replace('images/', 'images/thumbs/').replace('.png', '.jpg') }));
 
   window.COLORING_TEMPLATES.unshift(...items);
 })();
+
