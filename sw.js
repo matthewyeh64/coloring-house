@@ -1,5 +1,5 @@
 // 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v4';
+const CACHE = 'coloring-house-v5';
 const ASSETS = [
   './',
   'index.html',

@@ -895,6 +895,23 @@
 
       card.appendChild(thumb);
       card.appendChild(title);
+
+      // 匯入的圖案可以刪除 (家長用)
+      if (tpl.customOutlineCanvas) {
+        const del = document.createElement('span');
+        del.className = 'template-delete';
+        del.textContent = '✕';
+        del.setAttribute('role', 'button');
+        del.setAttribute('aria-label', '刪除這張匯入的圖案');
+        del.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (window.confirm(`要刪除「${tpl.name}」和上面的塗色嗎？刪除後就找不回來囉。`)) {
+            deleteCustomTemplate(tpl.id);
+          }
+        });
+        card.appendChild(del);
+      }
+
       card.addEventListener('click', async () => {
         await loadTemplate(tpl.id);
         templatesModal.classList.add('hidden');
@@ -1013,13 +1030,15 @@
         thCtx.fillRect(0, 0, 400, 300);
         thCtx.drawImage(lineCanvas, 0, 0, 400, 300);
 
-        state.customTemplates.push({
+        const newTpl = {
           id: customId,
-          name: '我的匯入圖案',
+          name: `我的匯入圖案 ${state.customTemplates.length + 1}`,
           emoji: '🖼️',
           customOutlineCanvas: lineCanvas,
           thumbUrl: thumbCanvas.toDataURL('image/png')
-        });
+        };
+        state.customTemplates.push(newTpl);
+        persistCustomTemplate(newTpl);
 
         await loadTemplate(customId);
         templatesModal.classList.add('hidden');
@@ -1067,7 +1086,6 @@
   // 立即抓取目前畫布快照（toBlob 同步取樣），再非同步寫入
   function persistDrawing(isEmpty = false) {
     const id = state.currentTemplateId;
-    if (id.startsWith('custom-')) return; // 匯入的圖案不跨次保存
     if (isEmpty) {
       idbRun('readwrite', (s) => s.delete(id));
       return;
@@ -1119,10 +1137,67 @@
         resolve(list);
       }
     });
-    for (const [id, blob] of entries) {
-      const data = await blobToImageData(blob);
-      if (data) state.savedDrawings.set(id, data);
+    for (const [key, value] of entries) {
+      if (String(key).startsWith('tpl:')) {
+        // 匯入的圖案：還原線稿
+        if (!value || !value.outline) continue;
+        const cvs = await blobToCanvas(value.outline);
+        if (cvs && !state.customTemplates.some(t => t.id === value.id)) {
+          state.customTemplates.push({
+            id: value.id,
+            name: value.name,
+            emoji: value.emoji,
+            customOutlineCanvas: cvs,
+            thumbUrl: value.thumbUrl
+          });
+        }
+      } else if (value instanceof Blob) {
+        const data = await blobToImageData(value);
+        if (data) state.savedDrawings.set(key, data);
+      }
     }
+    state.customTemplates.sort((a, b) => a.id.localeCompare(b.id));
+  }
+
+  function blobToCanvas(blob) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = CANVAS_W;
+        c.height = CANVAS_H;
+        c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        resolve(c);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(null);
+      };
+      img.src = url;
+    });
+  }
+
+  function persistCustomTemplate(tpl) {
+    tpl.customOutlineCanvas.toBlob((blob) => {
+      if (!blob) return;
+      idbRun('readwrite', (s) => s.put({
+        id: tpl.id, name: tpl.name, emoji: tpl.emoji, thumbUrl: tpl.thumbUrl, outline: blob
+      }, 'tpl:' + tpl.id));
+    }, 'image/png');
+  }
+
+  async function deleteCustomTemplate(id) {
+    state.customTemplates = state.customTemplates.filter(t => t.id !== id);
+    state.savedDrawings.delete(id);
+    state.undoStacks.delete(id);
+    await idbRun('readwrite', (s) => s.delete('tpl:' + id));
+    await idbRun('readwrite', (s) => s.delete(id));
+    if (state.currentTemplateId === id) {
+      await loadTemplate(window.COLORING_TEMPLATES[0].id);
+    }
+    renderTemplateGallery();
   }
 
   function saveSettings() {
@@ -1133,9 +1208,7 @@
         brushSize: state.brushSize,
         stayInside: state.stayInside,
         soundOn: state.soundOn,
-        templateId: state.currentTemplateId.startsWith('custom-')
-          ? window.COLORING_TEMPLATES[0].id
-          : state.currentTemplateId
+        templateId: state.currentTemplateId
       }));
     } catch (_) { /* 私密瀏覽模式可能不能存 */ }
   }
@@ -1149,7 +1222,8 @@
       if ([14, 30, 54].includes(s.brushSize)) state.brushSize = s.brushSize;
       if (typeof s.stayInside === 'boolean') state.stayInside = s.stayInside;
       if (typeof s.soundOn === 'boolean') state.soundOn = s.soundOn;
-      if (window.COLORING_TEMPLATES.some(t => t.id === s.templateId)) state.currentTemplateId = s.templateId;
+      // 匯入的圖案稍後才會還原；找不到時 loadTemplate 會自動改用第一張
+      if (typeof s.templateId === 'string') state.currentTemplateId = s.templateId;
     } catch (_) { /* 忽略壞掉的設定 */ }
   }
 
