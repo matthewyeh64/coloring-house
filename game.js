@@ -43,8 +43,13 @@
     { a: '🐶', b: '🦴', say: '小狗愛吃骨頭' }, { a: '🐱', b: '🐟', say: '小貓愛吃魚' },
     { a: '🐰', b: '🥕', say: '兔子愛吃紅蘿蔔' }, { a: '🐵', b: '🍌', say: '猴子愛吃香蕉' },
     { a: '🐻', b: '🍯', say: '小熊愛吃蜂蜜' }, { a: '🐦', b: '🪺', say: '小鳥住在鳥巢' },
-    { a: '🐝', b: '🌻', say: '蜜蜂愛找花' }, { a: '🐭', b: '🧀', say: '老鼠愛吃起司' }
+    { a: '🐝', b: '🌻', say: '蜜蜂愛找花' }, { a: '🐭', b: '🧀', say: '老鼠愛吃起司' },
+    { a: '🐮', b: '🌿', say: '乳牛愛吃草' }, { a: '🐔', b: '🌽', say: '母雞愛吃玉米' },
+    { a: '🐼', b: '🎋', say: '熊貓愛吃竹子' }, { a: '🐿️', b: '🌰', say: '松鼠愛吃松果' },
+    { a: '🐢', b: '🥬', say: '烏龜愛吃青菜' }, { a: '🦆', b: '💧', say: '鴨子愛玩水' },
+    { a: '🐸', b: '🐛', say: '青蛙愛吃小蟲' }, { a: '🐘', b: '🥜', say: '大象愛吃花生' }
   ];
+  let linkSeen = []; // 已經出過的配對，同一輪遊戲不重複
 
   const SOUNDS = [
     { e: '🐶', n: '小狗', s: '汪汪汪' }, { e: '🐱', n: '小貓', s: '喵喵喵' }, { e: '🐮', n: '乳牛', s: '哞哞哞' },
@@ -462,7 +467,11 @@
     titleEl.textContent = '🔗 連連看';
     const base = byLvl(3, 3, 4);
     const n = Math.min(5, base + (round > 0 ? 1 : 0));
-    const pairs = shuffle(LINKS).slice(0, n).map((p, i) => ({ ...p, id: i }));
+    if (round === 0) linkSeen = [];
+    let fresh = LINKS.filter((p) => !linkSeen.includes(p.a));
+    if (fresh.length < n) { linkSeen = []; fresh = LINKS.slice(); }
+    const pairs = shuffle(fresh).slice(0, n).map((p, i) => ({ ...p, id: i }));
+    pairs.forEach((p) => linkSeen.push(p.a));
     const rights = shuffle(pairs);
     const lineColors = ['#FF5C8A', '#2E9BF0', '#3DB860', '#FF9500', '#AF52DE'];
 
