@@ -582,7 +582,7 @@
   }
 
   // ---------- 拼圖 ----------
-  const PUZZLE_IMGS = ['images/princess-garden.png', 'images/princess-star.png', 'images/princess-forest.png', 'images/princess-sea.png', 'images/princess-castle.png'];
+  const PUZZLE_IMGS = ['images/animal-bear.png', 'images/animal-bunny.png', 'images/animal-elephant.png', 'images/toy-train.png', 'images/animal-sea.png', 'images/princess-garden.png', 'images/princess-star.png', 'images/princess-forest.png', 'images/princess-sea.png', 'images/princess-castle.png'];
   function startPuzzle() {
     leaveGame();
     titleEl.textContent = '🧩 拼圖';

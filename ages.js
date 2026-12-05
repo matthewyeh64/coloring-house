@@ -3,6 +3,7 @@
   window.COLORING_TEMPLATES.forEach((t) => {
     if (t.id === 'blank-canvas') t.age = 0;
     else if (t.id.startsWith('img-hard-')) t.age = 3;
+    else if (t.id.startsWith('img-mid-')) t.age = 2;
     else if (t.id.startsWith('img-')) t.age = 1;
     else t.age = 2;
   });
