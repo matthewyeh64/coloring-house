@@ -32,7 +32,13 @@
     { id: 'img-mid-playground', name: '公園遊樂場', emoji: '🛝', cat: 'people', src: 'images/mid-playground.png' },
     { id: 'img-mid-firetruck', name: '消防車和巴士', emoji: '🚒', cat: 'vehicle', src: 'images/mid-firetruck.png' },
     { id: 'img-mid-mermaid', name: '貝殼小美人魚', emoji: '🧜‍♀️', src: 'images/mid-mermaid.png' },
+    { id: 'img-mid-appletree', name: '蘋果樹', emoji: '🍎', cat: 'fruit', src: 'images/mid-appletree.png' },
+    { id: 'img-mid-fruitfriends', name: '水果好朋友', emoji: '🍓', cat: 'fruit', src: 'images/mid-fruitfriends.png' },
+    { id: 'img-mid-lake', name: '湖邊小帆船', emoji: '⛵', cat: 'nature', src: 'images/mid-lake.png' },
+    { id: 'img-mid-garden', name: '蝴蝶花園', emoji: '🦋', cat: 'nature', src: 'images/mid-garden.png' },
     // 7 歲以上：精緻細節版
+    { id: 'img-hard-space', name: '太空旅行', emoji: '🚀', cat: 'fantasy', src: 'images/hard-space.png' },
+    { id: 'img-hard-dino', name: '恐龍世界', emoji: '🦕', cat: 'animal', src: 'images/hard-dino.png' },
     { id: 'img-hard-star', name: '星夜公主', emoji: '🌙', src: 'images/princess-hard-star.png' },
     { id: 'img-hard-dragon', name: '友善小龍與城堡', emoji: '🐉', src: 'images/hard-dragon.png' },
     { id: 'img-hard-picnic', name: '森林動物野餐', emoji: '🧺', src: 'images/hard-picnic.png' }

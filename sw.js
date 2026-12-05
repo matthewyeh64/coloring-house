@@ -1,5 +1,5 @@
 ﻿// 離線快取：第一次連線後，沒有網路也能玩
-const CACHE = 'coloring-house-v17';
+const CACHE = 'coloring-house-v19';
 const ASSETS = [
   './',
   'index.html',
@@ -57,6 +57,18 @@ const ASSETS = [
   'images/vehicle-car.png',
   'images/thumbs/vehicle-car.jpg',
   'images/vehicle-plane.png',
+  'images/mid-appletree.png',
+  'images/thumbs/mid-appletree.jpg',
+  'images/mid-fruitfriends.png',
+  'images/thumbs/mid-fruitfriends.jpg',
+  'images/mid-lake.png',
+  'images/thumbs/mid-lake.jpg',
+  'images/mid-garden.png',
+  'images/thumbs/mid-garden.jpg',
+  'images/hard-space.png',
+  'images/thumbs/hard-space.jpg',
+  'images/hard-dino.png',
+  'images/thumbs/hard-dino.jpg',
   'images/nature-house.png',
   'images/thumbs/nature-house.jpg',
   'images/nature-rainbow.png',

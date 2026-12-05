@@ -100,6 +100,18 @@
   const lvl = () => Number((GH && GH.age) || 1);
   const speak = (t, o) => { if (GH) GH.speak(t, o); };
   const byLvl = (a, b, c) => [null, a, b, c][lvl()];
+  // 在某個元素上方飄出一個小字(鼓勵/得分)，1 秒後自己消失
+  function floatText(el, txt) {
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const f = document.createElement('span');
+    f.className = 'float-text';
+    f.textContent = txt;
+    f.style.left = `${r.left + r.width / 2}px`;
+    f.style.top = `${r.top + r.height / 3}px`;
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
 
   const state = {
     sound: localStorage.getItem('gh-sound') !== '0',
@@ -303,6 +315,7 @@
     { k: 'memory', e: '🃏', n: '配對', sub: '找一樣的', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FF8FB1,#FF5C8A)', go: () => startMemory(0) },
     { k: 'link', e: '🔗', n: '連連看', sub: '牠愛吃什麼？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#8EE06B,#3DB860)', go: () => startLink(0) },
     { k: 'puzzle', e: '🧩', n: '拼圖', sub: '把圖拼起來', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFB86B,#FF8A3D)', go: () => startPuzzle() },
+    { k: 'catch', e: '🧺', n: '接水果', sub: '用籃子接', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#86EFAC,#22C55E)', go: () => startCatch() },
     { k: 'whack', e: '🐹', n: '打地鼠', sub: '快點打牠！', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#C9A27A,#8D6A45)', go: () => startWhack() },
     { k: 'piano', e: '🎹', n: '小鋼琴', sub: '彈出音樂', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#B79CFF,#7C5CFA)', go: () => startPiano() },
     { k: 'count', e: '🔢', n: '數一數', sub: '有幾個？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFC857,#FF9F1C)', go: () => startCount() },
@@ -445,6 +458,7 @@
             els[a].classList.add('matched');
             el.classList.add('matched');
             sndGood();
+            floatText(el, '✨');
             speak(cards[i].n);
             matched += 1;
             if (matched === n) later(() => win('全部配對成功！', () => startMemory(round + 1)), 1100);
@@ -678,6 +692,7 @@
         <div id="wdots"></div>
       </div>`;
     const holes = [...stage.querySelectorAll('.hole')];
+    const downTimer = new Map();
     const dotsEl = $('#wdots');
     const renderDots = () => { dotsEl.innerHTML = dotsHtml(goal, hit); };
     renderDots();
@@ -689,12 +704,15 @@
         e.preventDefault();
         if (finished || !h.classList.contains('up')) return;
         h.classList.remove('up');
+        clearTimeout(downTimer.get(h));
         if (h.dataset.kind === 'cat') {
+          floatText(mole, '😿');
           sndBad();
           speak('哎呀，是小貓！');
           return;
         }
         sndPop();
+        floatText(mole, pick(['啪！', '好棒！', '+1⭐', '耶！']));
         hit += 1;
         renderDots();
         if (hit >= goal) {
@@ -704,6 +722,7 @@
       });
     });
 
+    state.cleanup = () => { finished = true; downTimer.forEach(clearTimeout); };
     every(() => {
       if (finished) return;
       const free = holes.filter((h) => !h.classList.contains('up'));
@@ -713,7 +732,8 @@
       h.dataset.kind = isCat ? 'cat' : 'mole';
       h.querySelector('.mole').textContent = isCat ? '🐱' : '🐹';
       h.classList.add('up');
-      later(() => h.classList.remove('up'), stay);
+      clearTimeout(downTimer.get(h));
+      downTimer.set(h, setTimeout(() => h.classList.remove('up'), stay));
     }, gap);
   }
 
@@ -766,6 +786,7 @@
         tone(k.f, 0.7, 'triangle', 0.2);
         tone(k.f * 2, 0.4, 'sine', 0.05);
         el.classList.add('press');
+        floatText(el, '🎵');
         later(() => el.classList.remove('press'), 160);
         if (song) {
           if (i === song.seq[idx]) {
@@ -1084,6 +1105,7 @@
         if (b.classList.contains('popping') || finished) return;
         b.classList.add('popping');
         sndPop();
+        floatText(b, it.n);
         speak(it.n);
         popped += 1;
         renderDots();
@@ -1100,6 +1122,104 @@
     every(spawn, 750);
     for (let i = 0; i < 3; i++) later(spawn, i * 250);
     state.cleanup = () => { finished = true; };
+  }
+
+
+  // ---------- 接水果 ----------
+  function startCatch() {
+    leaveGame();
+    titleEl.textContent = '🧺 接水果';
+    const L = lvl();
+    const goal = byLvl(8, 12, 15);
+    const fallSec = byLvl(5.2, 4.2, 3.4);
+    const gap = byLvl(1300, 1000, 780);
+    const rocks = L >= 2; // 4 歲以上會有石頭，接到會扣一個
+    const fruits = ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍑', '🍒'];
+    let got = 0;
+    let finished = false;
+    let alive = true;
+
+    stage.innerHTML = `
+      <div class="find">
+        <div class="catch-area" id="ca"><div class="catch-basket" id="cb">🧺</div></div>
+        <div id="cdots"></div>
+      </div>`;
+    const area = $('#ca');
+    const bk = $('#cb');
+    const dotsEl = $('#cdots');
+    const renderDots = () => { dotsEl.innerHTML = dotsHtml(goal, got); };
+    renderDots();
+    speak(rocks ? '接水果！石頭不要接喔！' : '接水果！用籃子接，或是直接點水果');
+
+    let bx = 0.5;
+    const placeBasket = () => { bk.style.left = `${bx * 100}%`; };
+    placeBasket();
+    const moveTo = (e) => {
+      const r = area.getBoundingClientRect();
+      bx = Math.min(0.94, Math.max(0.06, (e.clientX - r.left) / r.width));
+      placeBasket();
+    };
+    area.addEventListener('pointerdown', (e) => { if (!e.target.closest('.c-item')) moveTo(e); });
+    area.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') moveTo(e); });
+
+    function caught(it, isRock) {
+      if (finished || it.dataset.done) return;
+      it.dataset.done = '1';
+      it.remove();
+      if (isRock) {
+        got = Math.max(0, got - 1);
+        sndBad();
+        floatText(bk, '哎呀！');
+        speak('是石頭！');
+      } else {
+        got += 1;
+        sndPop();
+        floatText(bk, pick(['+1', '好棒！', '接到了！']));
+      }
+      renderDots();
+      if (got >= goal) {
+        finished = true;
+        later(() => win('水果都接到了！', startCatch), 600);
+      }
+    }
+
+    function spawn() {
+      if (finished) return;
+      const rock = rocks && Math.random() < 0.22;
+      const size = 70 + Math.random() * 30;
+      const it = document.createElement('div');
+      it.className = 'c-item';
+      it.textContent = rock ? '🪨' : pick(fruits);
+      it.style.fontSize = `${size}px`;
+      it.style.left = `${6 + Math.random() * 82}%`;
+      it.style.setProperty('--fall', `${area.clientHeight + size * 1.4}px`);
+      it.style.animationDuration = `${fallSec + Math.random() * 0.8}s`;
+      it.dataset.rock = rock ? '1' : '';
+      // 直接點水果也算接到 (給小小朋友)
+      it.addEventListener('pointerdown', (e) => { e.preventDefault(); caught(it, rock); });
+      it.addEventListener('animationend', () => it.remove());
+      area.appendChild(it);
+    }
+
+    function loop() {
+      if (!alive) return;
+      if (!finished) {
+        const b = bk.getBoundingClientRect();
+        area.querySelectorAll('.c-item').forEach((it) => {
+          if (it.dataset.done) return;
+          const r = it.getBoundingClientRect();
+          const hit = r.bottom > b.top + b.height * 0.2 && r.top < b.bottom &&
+            r.right > b.left + b.width * 0.1 && r.left < b.right - b.width * 0.1;
+          if (hit) caught(it, !!it.dataset.rock);
+        });
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    every(spawn, gap);
+    later(spawn, 200);
+    state.cleanup = () => { alive = false; finished = true; };
   }
 
   // 年齡層換了就回到對應的選單

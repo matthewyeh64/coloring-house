@@ -512,3 +512,48 @@ html, body {
 .pad.lit { opacity: 1; transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,255,255,.9), var(--shadow); }
 
 .menu-footer a.credit { font-size: 14px; border-width: 2px; padding: 4px 14px; margin-left: 8px; opacity: .7; }
+
+/* ---- 飄字 ---- */
+.float-text {
+  position: fixed;
+  z-index: 60;
+  transform: translate(-50%, 0);
+  font-size: clamp(28px, 6vmin, 52px);
+  font-weight: 900;
+  color: #FF5C8A;
+  text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+  pointer-events: none;
+  animation: floatup 1s ease-out forwards;
+}
+@keyframes floatup { to { transform: translate(-50%, -90px); opacity: 0; } }
+
+/* ---- 接水果 ---- */
+.catch-area {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #CFEFFF, #F4FBFF 70%, #CDEFB0);
+}
+.c-item {
+  position: absolute;
+  top: 0;
+  line-height: 1;
+  cursor: pointer;
+  animation: catchfall linear forwards;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@keyframes catchfall { from { transform: translateY(-120%); } to { transform: translateY(var(--fall)); } }
+.catch-basket {
+  position: absolute;
+  bottom: 1%;
+  transform: translateX(-50%);
+  font-size: clamp(80px, 18vmin, 150px);
+  line-height: 1;
+  pointer-events: none;
+  transition: left 0.06s linear;
+}
