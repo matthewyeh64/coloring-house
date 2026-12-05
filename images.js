@@ -11,6 +11,16 @@
     { id: 'img-elephant', name: '噴水大象', emoji: '🐘', src: 'images/animal-elephant.png' },
     { id: 'img-fish', name: '海裡的小魚', emoji: '🐟', src: 'images/animal-sea.png' },
     { id: 'img-train', name: '開心小火車', emoji: '🚂', src: 'images/toy-train.png' },
+    { id: 'img-fruit-basket', name: '水果籃', emoji: '🧺', cat: 'fruit', src: 'images/fruit-basket.png' },
+    { id: 'img-fruit-banana', name: '香蕉和鳳梨', emoji: '🍍', cat: 'fruit', src: 'images/fruit-banana.png' },
+    { id: 'img-fruit-melon', name: '西瓜和葡萄', emoji: '🍉', cat: 'fruit', src: 'images/fruit-melon.png' },
+    { id: 'img-kid-girl', name: '拿花的小女孩', emoji: '👧', cat: 'people', src: 'images/kid-girl.png' },
+    { id: 'img-kid-kite', name: '放風箏的小男孩', emoji: '🪁', cat: 'people', src: 'images/kid-kite.png' },
+    { id: 'img-animal-cat', name: '玩毛線的小貓', emoji: '🐱', cat: 'animal', src: 'images/animal-cat.png' },
+    { id: 'img-animal-dog', name: '叼骨頭的小狗', emoji: '🐶', cat: 'animal', src: 'images/animal-dog.png' },
+    { id: 'img-animal-panda', name: '吃竹子的熊貓', emoji: '🐼', cat: 'animal', src: 'images/animal-panda.png' },
+    { id: 'img-vehicle-car', name: '開心小汽車', emoji: '🚗', cat: 'vehicle', src: 'images/vehicle-car.png' },
+    { id: 'img-vehicle-plane', name: '飛在雲上的飛機', emoji: '✈️', cat: 'vehicle', src: 'images/vehicle-plane.png' },
     // 4–6 歲：細節適中
     { id: 'img-mid-mermaid', name: '貝殼小美人魚', emoji: '🧜‍♀️', src: 'images/mid-mermaid.png' },
     // 7 歲以上：精緻細節版

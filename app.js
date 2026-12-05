@@ -81,6 +81,7 @@
     rainbowHue: 0,
     special: null,
     paletteSet: 'basic',
+    cat: 'all',
     regionMask: null, // Uint8Array(CANVAS_W * CANVAS_H) 用於不塗出去遮罩
     outlineBinary: null, // Uint8Array(CANVAS_W * CANVAS_H) 1=線稿牆壁, 0=可塗區域
     outlineImageData: null,
@@ -965,8 +966,10 @@
   function renderTemplateGallery() {
     templatesGrid.innerHTML = '';
     syncAgeTabs();
+    syncCatTabs();
     getAllTemplates()
       .filter(tpl => tpl.age === undefined || tpl.age === 0 || state.age === 'all' || String(tpl.age) === state.age)
+      .filter(tpl => state.cat === 'all' || tpl.cat === state.cat || tpl.age === 0)
       .forEach(tpl => {
       const card = document.createElement('button');
       card.type = 'button';
@@ -1018,6 +1021,17 @@
 
   // --- 年齡層分頁：切換時順便套用適合的筆刷大小 ---
   const ageTabs = document.getElementById('age-tabs');
+  const catTabs = document.getElementById('cat-tabs');
+  function syncCatTabs() {
+    catTabs.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === state.cat));
+  }
+  catTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('.cat-tab');
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    playPopSound();
+    renderTemplateGallery();
+  });
   function syncAgeTabs() {
     ageTabs.querySelectorAll('.age-tab').forEach(b => b.classList.toggle('active', b.dataset.age === state.age));
   }

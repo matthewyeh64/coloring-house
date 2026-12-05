@@ -713,3 +713,8 @@ html, body {
   background: #FFF1D6;
   box-shadow: 0 4px 12px rgba(255, 140, 66, 0.28);
 }
+
+/* 主題分類 */
+.cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; flex-shrink: 0; }
+.cat-tab { flex-shrink: 0; border: 3px solid #EAD9BE; background: #fff; border-radius: 999px; padding: 6px 16px; font-size: 1.05rem; font-weight: 800; color: #6B4A2B; cursor: pointer; font-family: inherit; }
+.cat-tab.active { background: #FFE082; border-color: #FF9F1C; }
