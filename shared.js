@@ -61,30 +61,135 @@
 
   GH.soundOn = () => localStorage.getItem('gh-sound') !== '0';
 
-  // 句子拆成短句，加上停頓，聽起來比較像在跟小朋友說話
+  // ---------- 預錄的真人感神經語音：把句子拆成片段，依序播放 ----------
+  let manifest = null;
+  let manifestKeys = [];
+  let manifestLoading = null;
+  const buffers = {};
+  let actx = null;
+  let active = [];
+  GH.misses = [];
+
+  function loadManifest() {
+    if (manifestLoading) return manifestLoading;
+    manifestLoading = fetch('audio/manifest.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        if (m) { manifest = m; manifestKeys = Object.keys(m).sort((a, b) => b.length - a.length); }
+      })
+      .catch(() => {});
+    return manifestLoading;
+  }
+  loadManifest();
+
+  const PUNCT = /[\s，。！？、；,.!?]/;
+  function segment(text) {
+    if (!manifest) return null;
+    const out = [];
+    let i = 0;
+    while (i < text.length) {
+      let hit = null;
+      for (const k of manifestKeys) {
+        if (text.startsWith(k, i)) { hit = k; break; }
+      }
+      if (hit) { out.push(hit); i += hit.length; continue; }
+      if (PUNCT.test(text[i])) { i += 1; continue; }
+      return null; // 有沒錄到的字，整句改用系統語音
+    }
+    return out.length ? out : null;
+  }
+
+  function getCtx() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+
+  // 去掉 mp3 前後的靜音，銜接比較順
+  function trim(buf) {
+    const d = buf.getChannelData(0);
+    const th = 0.012;
+    let a = 0;
+    let b = d.length - 1;
+    while (a < b && Math.abs(d[a]) < th) a++;
+    while (b > a && Math.abs(d[b]) < th) b--;
+    const pad = Math.floor(buf.sampleRate * 0.02);
+    a = Math.max(0, a - pad);
+    b = Math.min(d.length - 1, b + pad);
+    return { buf, off: a / buf.sampleRate, dur: (b - a) / buf.sampleRate };
+  }
+
+  function getClip(key) {
+    if (buffers[key]) return buffers[key];
+    const ac = getCtx();
+    buffers[key] = fetch('audio/' + manifest[key])
+      .then((r) => r.arrayBuffer())
+      .then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)))
+      .then(trim);
+    buffers[key].catch(() => { delete buffers[key]; });
+    return buffers[key];
+  }
+
+  function stopClips() {
+    active.forEach((n) => { try { n.stop(); } catch (_) { /* 忽略 */ } });
+    active = [];
+  }
+
+  function speakTTS(text, opts) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const parts = String(text).split(/(?<=[，。！？、；,.!?])/).map((p) => p.trim()).filter(Boolean);
+    setTimeout(() => {
+      if (!voicesReady) chooseVoice();
+      parts.forEach((p) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.lang = (voice && voice.lang) || 'zh-TW';
+        if (voice) u.voice = voice;
+        u.rate = opts.rate || 0.88;
+        u.pitch = opts.pitch || 1.18;
+        speechSynthesis.speak(u);
+      });
+    }, 40);
+  }
+
   let speakSeq = 0;
   GH.speak = function (text, opts = {}) {
-    if (!GH.soundOn() || !window.speechSynthesis || !text) return;
-    try {
-      const my = ++speakSeq;
-      speechSynthesis.cancel();
-      const parts = String(text).split(/(?<=[，。！？、；,.!?])/).map((p) => p.trim()).filter(Boolean);
-      setTimeout(() => {
+    if (!GH.soundOn() || !text || !String(text).trim()) return;
+    const my = ++speakSeq;
+    stopClips();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    const go = () => {
+      if (my !== speakSeq) return;
+      const segs = segment(String(text));
+      const ac = segs && getCtx();
+      if (!segs || !ac) {
+        if (String(text).trim().length > 1) GH.misses.push(text);
+        speakTTS(text, opts);
+        return;
+      }
+      Promise.all(segs.map(getClip)).then((clips) => {
         if (my !== speakSeq) return;
-        if (!voicesReady) chooseVoice();
-        parts.forEach((p, i) => {
-          const u = new SpeechSynthesisUtterance(p);
-          u.lang = (voice && voice.lang) || 'zh-TW';
-          if (voice) u.voice = voice;
-          u.rate = opts.rate || 0.88;
-          u.pitch = opts.pitch || 1.18;
-          u.volume = 1;
-          speechSynthesis.speak(u);
+        let t = ac.currentTime + 0.05;
+        clips.forEach((c, i) => {
+          const src = ac.createBufferSource();
+          src.buffer = c.buf;
+          const g = ac.createGain();
+          g.gain.value = 1.15;
+          src.connect(g);
+          g.connect(ac.destination);
+          src.start(t, c.off, c.dur);
+          active.push(src);
+          t += c.dur + (/[，、]$/.test(segs[i]) ? 0.12 : /[。！？]$/.test(segs[i]) ? 0.2 : 0.04);
         });
-      }, 40);
-    } catch (_) { /* 忽略 */ }
+      }).catch(() => { if (my === speakSeq) speakTTS(text, opts); });
+    };
+    if (manifest) go(); else loadManifest().then(go);
   };
-  GH.stopSpeak = () => { speakSeq++; if (window.speechSynthesis) speechSynthesis.cancel(); };
+  GH.stopSpeak = () => { speakSeq++; stopClips(); if (window.speechSynthesis) speechSynthesis.cancel(); };
 
   // ---------- 年齡選擇畫面 ----------
   const css = `
