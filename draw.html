@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="兒童繪畫遊戲屋">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#FF8C42">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>兒童繪畫遊戲屋 🎨</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🎨</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部大按鈕列 -->
+    <header class="top-bar">
+      <div class="top-group">
+        <a id="btn-home" class="pill-btn" href="index.html" aria-label="回首頁"><span class="btn-icon">🏠</span><span class="btn-label">首頁</span></a>
+        <button id="btn-templates" class="pill-btn btn-templates" type="button" aria-label="換圖案">
+          <span class="btn-icon">🖼️</span>
+          <span class="btn-label">換圖案</span>
+        </button>
+
+        <button id="btn-stay-inside" class="pill-btn btn-magic active" type="button" aria-pressed="true" aria-label="魔法不塗出去">
+          <span class="btn-icon">🛡️</span>
+          <span class="btn-label">不塗出去</span>
+        </button>
+      </div>
+
+      <div class="title-badge" id="current-template-badge">
+        <span id="badge-emoji">🪄</span>
+        <span id="badge-name">魔法小老鼠</span>
+      </div>
+
+      <div class="top-group">
+        <button id="btn-undo" class="pill-btn btn-undo" type="button" disabled aria-label="上一步">
+          <span class="btn-icon">↩️</span>
+          <span class="btn-label">復原</span>
+        </button>
+
+        <button id="btn-clear" class="pill-btn btn-clear" type="button" aria-label="全部擦掉">
+          <span class="btn-icon">🗑️</span>
+          <span class="btn-label">重畫</span>
+        </button>
+
+        <button id="btn-save" class="pill-btn btn-save" type="button" aria-label="存成圖片">
+          <span class="btn-icon">💾</span>
+          <span class="btn-label">存起來</span>
+        </button>
+
+        <span id="age-chip-slot"></span>
+
+        <a id="btn-game" class="pill-btn btn-game" href="game.html" aria-label="去玩益智遊戲">
+          <span class="btn-icon">🎮</span>
+          <span class="btn-label">遊戲</span>
+        </a>
+
+        <button id="btn-sound" class="pill-btn btn-sound active" type="button" aria-pressed="true" aria-label="音效開關">
+          <span class="btn-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主要工作區：左工具、中畫布、右調色盤 (直向模式自動變上下排列) -->
+    <main class="workspace">
+      <!-- 畫筆與橡皮擦工具區 -->
+      <aside class="tools-panel" aria-label="畫筆工具">
+        <div class="tool-list" id="tool-list">
+          <button class="tool-btn active" data-tool="crayon" type="button" aria-label="蠟筆">
+            <span class="tool-emoji">🖍️</span>
+            <span class="tool-name">蠟筆</span>
+          </button>
+          <button class="tool-btn" data-tool="marker" type="button" aria-label="彩色筆">
+            <span class="tool-emoji">🖌️</span>
+            <span class="tool-name">彩色筆</span>
+          </button>
+          <button class="tool-btn" data-tool="watercolor" type="button" aria-label="水彩筆">
+            <span class="tool-emoji">💧</span>
+            <span class="tool-name">水彩筆</span>
+          </button>
+          <button class="tool-btn" data-tool="sparkle" type="button" aria-label="彩虹魔法筆">
+            <span class="tool-emoji">✨</span>
+            <span class="tool-name">彩虹筆</span>
+          </button>
+          <button class="tool-btn" data-tool="bucket" type="button" aria-label="油漆桶">
+            <span class="tool-emoji">🪣</span>
+            <span class="tool-name">油漆桶</span>
+          </button>
+          <button class="tool-btn" data-tool="eraser" type="button" aria-label="橡皮擦">
+            <span class="tool-emoji">🧽</span>
+            <span class="tool-name">橡皮擦</span>
+          </button>
+        </div>
+
+        <!-- 三段筆刷大小 -->
+        <div class="size-picker" id="size-picker" aria-label="畫筆粗細">
+          <button class="size-btn" data-size="14" type="button" aria-label="細筆刷">
+            <span class="size-dot dot-sm"></span>
+          </button>
+          <button class="size-btn active" data-size="30" type="button" aria-label="中筆刷">
+            <span class="size-dot dot-md"></span>
+          </button>
+          <button class="size-btn" data-size="54" type="button" aria-label="粗筆刷">
+            <span class="size-dot dot-lg"></span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 中央畫紙區域 -->
+      <section class="canvas-stage" id="canvas-stage">
+        <div class="paper-frame" id="paper-frame">
+          <canvas id="paint-canvas" width="1000" height="750"></canvas>
+          <canvas id="stroke-canvas" width="1000" height="750"></canvas>
+          <canvas id="outline-canvas" width="1000" height="750"></canvas>
+        </div>
+      </section>
+
+      <!-- 顏色選擇盤 -->
+      <aside class="palette-panel" aria-label="選擇顏色">
+        <div class="palette-tabs" id="palette-tabs">
+          <button class="ptab active" data-set="basic" type="button" aria-label="鮮豔顏色">🎨</button>
+          <button class="ptab" data-set="soft" type="button" aria-label="粉彩顏色">🍭</button>
+          <button class="ptab" data-set="earth" type="button" aria-label="自然與膚色">🌿</button>
+          <button class="ptab" data-set="shiny" type="button" aria-label="閃亮顏色">✨</button>
+        </div>
+        <div class="color-grid" id="color-grid"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 換圖案彈窗 -->
+  <div class="modal-backdrop hidden" id="templates-modal" role="dialog" aria-modal="true" aria-labelledby="templates-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="templates-title">🎨 選一張喜歡的圖案！</h2>
+        <div class="modal-header-actions">
+          <label class="pill-btn btn-upload" for="custom-image-input">
+            <span class="btn-icon">📷</span>
+            <span class="btn-label">匯入圖片轉線稿</span>
+          </label>
+          <input id="custom-image-input" type="file" accept="image/*" hidden>
+          <button class="close-btn" id="close-templates" type="button" aria-label="關閉">✕</button>
+        </div>
+      </div>
+      <div class="age-tabs" id="age-tabs" role="tablist" aria-label="年齡層">
+        <button class="age-tab" data-age="1" type="button" role="tab"><span class="age-emoji">🐣</span><span class="age-label">3 歲</span><small>粗線條・超簡單</small></button>
+        <button class="age-tab" data-age="2" type="button" role="tab"><span class="age-emoji">🧒</span><span class="age-label">4–6 歲</span><small>可愛卡通</small></button>
+        <button class="age-tab" data-age="3" type="button" role="tab"><span class="age-emoji">🧑‍🎨</span><span class="age-label">7 歲以上</span><small>精緻細節</small></button>
+        <button class="age-tab" data-age="all" type="button" role="tab"><span class="age-emoji">🌈</span><span class="age-label">全部</span></button>
+      </div>
+      <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="主題">
+        <button class="cat-tab" data-cat="all" type="button">🌈 全部</button>
+        <button class="cat-tab" data-cat="animal" type="button">🐻 動物</button>
+        <button class="cat-tab" data-cat="fruit" type="button">🍎 水果</button>
+        <button class="cat-tab" data-cat="people" type="button">👧 人物</button>
+        <button class="cat-tab" data-cat="vehicle" type="button">🚗 交通</button>
+        <button class="cat-tab" data-cat="fantasy" type="button">🦄 奇幻</button>
+        <button class="cat-tab" data-cat="nature" type="button">🌸 風景</button>
+        <button class="cat-tab" data-cat="ocean" type="button">🌊 海洋</button>
+        <button class="cat-tab" data-cat="dino" type="button">🦖 恐龍</button>
+        <button class="cat-tab" data-cat="space" type="button">🚀 太空</button>
+        <button class="cat-tab" data-cat="food" type="button">🍰 美食</button>
+        <button class="cat-tab" data-cat="holiday" type="button">🎄 節日</button>
+        <button class="cat-tab" data-cat="bug" type="button">🐞 昆蟲</button>
+        <button class="cat-tab" data-cat="sport" type="button">⚽ 運動</button>
+        <button class="cat-tab" data-cat="job" type="button">👷 職業</button>
+      </div>
+      <div class="templates-grid" id="templates-grid"></div>
+    </div>
+  </div>
+
+  <!-- 全部重畫確認彈窗 (防誤觸) -->
+  <div class="modal-backdrop hidden" id="clear-modal" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+    <div class="modal-card modal-confirm">
+      <div class="confirm-emoji">🧽✨</div>
+      <h2 id="clear-title">要全部擦掉重畫嗎？</h2>
+      <p class="confirm-sub">擦掉後整張畫紙會變回白白的喔！</p>
+      <div class="confirm-actions">
+        <button id="cancel-clear" class="big-choice-btn choice-keep" type="button">繼續畫畫</button>
+        <button id="confirm-clear" class="big-choice-btn choice-wipe" type="button">全部重畫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 儲存成功提示 Toast -->
+  <div class="toast hidden" id="toast">🎉 畫好囉！圖片已儲存！</div>
+
+  <script src="templates.js"></script>
+  <script src="images.js"></script>
+  <script src="ages.js"></script>
+  <script src="sparkle.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

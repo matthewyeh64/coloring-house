@@ -12,18 +12,33 @@
     { e: '🚂', n: '火車' }, { e: '🚁', n: '直升機' }, { e: '🚢', n: '輪船' }, { e: '🚀', n: '火箭' },
     { e: '🌞', n: '太陽' }, { e: '⭐', n: '星星' }, { e: '🌈', n: '彩虹' }, { e: '🎈', n: '氣球' },
     { e: '🦋', n: '蝴蝶' }, { e: '🍦', n: '冰淇淋' }, { e: '🍪', n: '餅乾' }, { e: '🍩', n: '甜甜圈' },
-    { e: '🍰', n: '蛋糕' }, { e: '🍕', n: '披薩' }, { e: '🍔', n: '漢堡' }, { e: '🌙', n: '月亮' }
+    { e: '🍰', n: '蛋糕' }, { e: '🍕', n: '披薩' }, { e: '🍔', n: '漢堡' }, { e: '🌙', n: '月亮' },
+    { e: '🐯', n: '老虎' }, { e: '🦊', n: '狐狸' }, { e: '🐨', n: '無尾熊' }, { e: '🐙', n: '章魚' },
+    { e: '🦒', n: '長頸鹿' }, { e: '🦓', n: '斑馬' }, { e: '🐢', n: '烏龜' }, { e: '🐬', n: '海豚' },
+    { e: '🐳', n: '鯨魚' }, { e: '🦀', n: '螃蟹' }, { e: '🐞', n: '瓢蟲' }, { e: '🐝', n: '蜜蜂' },
+    { e: '🐔', n: '母雞' }, { e: '🐑', n: '綿羊' }, { e: '🐴', n: '馬' }, { e: '🦆', n: '鴨子' },
+    { e: '🐭', n: '老鼠' }, { e: '🐧', n: '企鵝' }, { e: '🦉', n: '貓頭鷹' }, { e: '🦜', n: '鸚鵡' },
+    { e: '🍋', n: '檸檬' }, { e: '🥝', n: '奇異果' }, { e: '🍍', n: '鳳梨' }, { e: '🍐', n: '梨子' },
+    { e: '🥕', n: '紅蘿蔔' }, { e: '🌽', n: '玉米' }, { e: '🍅', n: '番茄' }, { e: '🥦', n: '花椰菜' },
+    { e: '🍆', n: '茄子' }, { e: '🥭', n: '芒果' },
+    { e: '🚒', n: '消防車' }, { e: '🚓', n: '警車' }, { e: '🚑', n: '救護車' }, { e: '🚜', n: '曳引機' },
+    { e: '🛵', n: '機車' }, { e: '🚤', n: '快艇' }, { e: '🚕', n: '計程車' },
+    { e: '🌸', n: '花朵' }, { e: '🌳', n: '大樹' }, { e: '⚽', n: '足球' }, { e: '🎁', n: '禮物' },
+    { e: '👑', n: '皇冠' }, { e: '☂️', n: '雨傘' }, { e: '🎸', n: '吉他' }, { e: '🥁', n: '鼓' },
+    { e: '🏠', n: '房子' }, { e: '🔔', n: '鈴鐺' }
   ];
   const NAME = Object.fromEntries(THINGS.map((t) => [t.e, t.n]));
   const byE = (list) => list.map((e) => ({ e, n: NAME[e] }));
 
   // 簡單好認的一組，給年紀小的玩 (只放最常見的)
-  const EASY = byE(['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐥', '🐷', '🐮', '🍎', '🍌', '🍓', '🍇', '🚗', '🚌', '✈️', '🌞', '⭐', '🌈', '🎈', '🦋']);
+  const EASY = byE(['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐥', '🐷', '🐮', '🍎', '🍌', '🍓', '🍇', '🚗', '🚌', '✈️', '🌞', '⭐', '🌈', '🎈', '🦋',
+    '🐯', '🐧', '🐢', '🐬', '🐝', '🐞', '🍋', '🍍', '🥕', '🍅', '🚒', '🚓', '🚜', '🚤', '🌸', '🌳', '⚽', '🎁', '👑', '🏠', '🍊', '🍉', '🦁', '🐘']);
 
   const CATS = [
-    { k: 'animal', n: '動物', e: '🐾', items: ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮', '🐵', '🦁', '🐘'] },
-    { k: 'fruit', n: '水果', e: '🍎', items: ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍑', '🍒'] },
-    { k: 'vehicle', n: '交通工具', e: '🚗', items: ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁', '🚢', '🚀'] },
+    { k: 'animal', n: '動物', e: '🐾', items: ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮', '🐵', '🦁', '🐘', '🐯', '🦊', '🐨', '🦒', '🦓', '🐧', '🐔', '🐴', '🐑'] },
+    { k: 'fruit', n: '水果', e: '🍎', items: ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍑', '🍒', '🍋', '🥝', '🍍', '🍐', '🥭'] },
+    { k: 'veg', n: '蔬菜', e: '🥕', items: ['🥕', '🌽', '🍅', '🥦', '🍆'] },
+    { k: 'vehicle', n: '交通工具', e: '🚗', items: ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁', '🚢', '🚀', '🚒', '🚓', '🚑', '🚜', '🛵', '🚤', '🚕'] },
     { k: 'sweet', n: '點心', e: '🍰', items: ['🍦', '🍪', '🍩', '🍰', '🍕', '🍔'] },
     { k: 'sky', n: '天空', e: '☁️', items: ['🌞', '⭐', '🌈', '🌙'] }
   ];
@@ -47,7 +62,16 @@
     { a: '🐮', b: '🌿', say: '乳牛愛吃草' }, { a: '🐔', b: '🌽', say: '母雞愛吃玉米' },
     { a: '🐼', b: '🎋', say: '熊貓愛吃竹子' }, { a: '🐿️', b: '🌰', say: '松鼠愛吃松果' },
     { a: '🐢', b: '🥬', say: '烏龜愛吃青菜' }, { a: '🦆', b: '💧', say: '鴨子愛玩水' },
-    { a: '🐸', b: '🐛', say: '青蛙愛吃小蟲' }, { a: '🐘', b: '🥜', say: '大象愛吃花生' }
+    { a: '🐸', b: '🐛', say: '青蛙愛吃小蟲' }, { a: '🐘', b: '🥜', say: '大象愛吃花生' },
+    { a: '🦁', b: '🍖', say: '獅子愛吃肉' }, { a: '🦒', b: '🍃', say: '長頸鹿愛吃樹葉' },
+    { a: '🐨', b: '🌱', say: '無尾熊愛吃嫩葉' }, { a: '🐧', b: '🧊', say: '企鵝愛玩冰' },
+    { a: '🐴', b: '🍎', say: '馬愛吃蘋果' }, { a: '🐑', b: '🧶', say: '綿羊身上有羊毛' },
+    { a: '🐷', b: '🥔', say: '小豬愛吃馬鈴薯' }, { a: '🐞', b: '🌹', say: '瓢蟲愛停在花上' },
+    { a: '🦀', b: '🏖️', say: '螃蟹住在沙灘' }, { a: '🐬', b: '⚽', say: '海豚愛玩球' },
+    { a: '🦉', b: '🌙', say: '貓頭鷹晚上不睡覺' }, { a: '🦋', b: '🌷', say: '蝴蝶愛找花' },
+    { a: '☔', b: '🌧️', say: '下雨要撐雨傘' }, { a: '🧦', b: '👟', say: '襪子和鞋子是好朋友' },
+    { a: '🪥', b: '🦷', say: '刷牙讓牙齒乾乾淨淨' }, { a: '🔑', b: '🚪', say: '鑰匙可以開門' },
+    { a: '🥄', b: '🍜', say: '用湯匙吃麵' }, { a: '✏️', b: '📓', say: '鉛筆可以寫字' }
   ];
   let linkSeen = []; // 已經出過的配對，同一輪遊戲不重複
 
@@ -61,9 +85,14 @@
     ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐷', '🐮'],
     ['🍎', '🍌', '🍓', '🍇', '🍊', '🍉'],
     ['🚗', '🚌', '🚲', '✈️', '🚂', '🚁'],
-    ['🌞', '⭐', '🌙', '☁️', '🌈', '❄️']
+    ['🌞', '⭐', '🌙', '☁️', '🌈', '❄️'],
+    ['🥕', '🌽', '🍅', '🥦', '🍆'],
+    ['🐯', '🦊', '🐨', '🦒', '🦓', '🐧'],
+    ['🐙', '🐬', '🐳', '🦀', '🐢'],
+    ['🚒', '🚓', '🚑', '🚜', '🛵', '🚤'],
+    ['🍋', '🥝', '🍍', '🍐', '🥭', '🍑']
   ];
-  const SIMILAR = [['🍎', '🍅'], ['😀', '😃'], ['🐶', '🐕'], ['🐱', '😺'], ['🍓', '🍒'], ['🌞', '🌝'], ['🍊', '🍑'], ['🐰', '🐇'], ['🦋', '🐝'], ['⭐', '🌟']];
+  const SIMILAR = [['🍎', '🍅'], ['😀', '😃'], ['🐶', '🐕'], ['🐱', '😺'], ['🍓', '🍒'], ['🌞', '🌝'], ['🍊', '🍑'], ['🐰', '🐇'], ['🦋', '🐝'], ['⭐', '🌟'], ['🐯', '🐱'], ['🍋', '🍌'], ['🚓', '🚑'], ['🐧', '🐦']];
 
   const ZH_CHARS = [
     { c: '大', s: '大象的大' }, { c: '小', s: '小鳥的小' }, { c: '山', s: '高山的山' }, { c: '水', s: '喝水的水' },
@@ -100,6 +129,21 @@
   const lvl = () => Number((GH && GH.age) || 1);
   const speak = (t, o) => { if (GH) GH.speak(t, o); };
   const byLvl = (a, b, c) => [null, a, b, c][lvl()];
+  // 「最近出過」袋子：同一個遊戲連續玩時，先把沒出過的用完才會重複
+  const bags = {};
+  function draw(key, pool, n, idf = (x) => (x && x.e) || (x && x.f) || String(x)) {
+    const seen = bags[key] || (bags[key] = []);
+    const fresh = pool.filter((x) => !seen.includes(idf(x)));
+    let out = shuffle(fresh).slice(0, n);
+    if (out.length < n) {
+      seen.length = 0;
+      const rest = shuffle(pool.filter((x) => !out.includes(x))).slice(0, n - out.length);
+      out = out.concat(rest);
+    }
+    out.forEach((x) => seen.push(idf(x)));
+    return out;
+  }
+  const drawOne = (key, pool, idf) => draw(key, pool, 1, idf)[0];
   // 在某個元素上方飄出一個小字(鼓勵/得分)，1 秒後自己消失
   function floatText(el, txt) {
     if (!el) return;
@@ -308,7 +352,11 @@
     if (state.onAgain) state.onAgain();
   });
   $('#ov-home').addEventListener('click', () => { overlay.classList.add('hidden'); showMenu(); });
-  $('#btn-home').addEventListener('click', () => { sndTap(); showMenu(); });
+  $('#btn-home').addEventListener('click', () => {
+    sndTap();
+    if (stage.querySelector('.menu-page')) { location.href = 'index.html'; return; }
+    showMenu();
+  });
 
   // ---------- 首頁 ----------
   const GAMES = [
@@ -316,6 +364,11 @@
     { k: 'link', e: '🔗', n: '連連看', sub: '牠愛吃什麼？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#8EE06B,#3DB860)', go: () => startLink(0) },
     { k: 'puzzle', e: '🧩', n: '拼圖', sub: '把圖拼起來', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFB86B,#FF8A3D)', go: () => startPuzzle() },
     { k: 'catch', e: '🧺', n: '接水果', sub: '用籃子接', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#86EFAC,#22C55E)', go: () => startCatch() },
+    { k: 'color', e: '🌈', n: '認顏色', sub: '找找這個顏色', ages: [1, 2], bg: 'linear-gradient(160deg,#FDA4AF,#F43F5E)', go: () => startColor() },
+    { k: 'shape', e: '🔺', n: '認形狀', sub: '圓形三角形', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#A5B4FC,#6366F1)', go: () => startShape() },
+    { k: 'size', e: '📏', n: '比一比', sub: () => byLvl('大和小', '大小多少', '大小多少'), ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FDBA74,#EA580C)', go: () => startSize() },
+    { k: 'missing', e: '🙈', n: '少了誰', sub: '誰不見了？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#C4B5FD,#8B5CF6)', go: () => startMissing() },
+    { k: 'order', e: '🔢', n: '數字排排站', sub: '照順序點', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#67E8F9,#0891B2)', go: () => startOrder() },
     { k: 'whack', e: '🐹', n: '打地鼠', sub: '快點打牠！', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#C9A27A,#8D6A45)', go: () => startWhack() },
     { k: 'piano', e: '🎹', n: '小鋼琴', sub: '彈出音樂', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#B79CFF,#7C5CFA)', go: () => startPiano() },
     { k: 'count', e: '🔢', n: '數一數', sub: '有幾個？', ages: [1, 2, 3], bg: 'linear-gradient(160deg,#FFC857,#FF9F1C)', go: () => startCount() },
@@ -333,7 +386,7 @@
   function showMenu() {
     leaveGame();
     overlay.classList.add('hidden');
-    titleEl.textContent = '小小益智樂園';
+    titleEl.textContent = '益智遊戲';
     const L = lvl();
     const list = GAMES.filter((g) => g.ages.includes(L));
     stage.innerHTML = `
@@ -346,7 +399,7 @@
             <span class="m-emoji">📒</span><span class="m-name">貼紙簿</span><span class="m-sub">${state.stickers.length} / ${STICKERS.length}</span>
           </button>
         </div>
-        <div class="menu-footer"><a href="index.html">🎨 去著色畫畫</a> <a class="credit" href="audio/CREDITS.txt">聲音來源</a></div>
+        <div class="menu-footer"><a href="draw.html">🎨 去畫畫</a> <a href="index.html">🏠 首頁</a> <a class="credit" href="audio/CREDITS.txt">聲音來源</a></div>
       </div>`;
     stage.querySelectorAll('.menu-card').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -395,12 +448,13 @@
           ${dotsHtml(total, r)}
         </div>`;
       if (q.autoplay) later(q.autoplay, 300); else if (q.say) later(() => speak(q.say), 120);
+      if (q.onShow) q.onShow();
       $('.t-speak').addEventListener('click', () => { sndTap(); if (q.replay) q.replay(); else speak(q.say); });
 
       let done = false;
       stage.querySelectorAll('.opt').forEach((btn, i) => {
         btn.addEventListener('click', () => {
-          if (done) return;
+          if (done || (q.gate && !q.gate())) return;
           if (q.opts[i].ok) {
             done = true;
             btn.classList.add('right');
@@ -430,7 +484,7 @@
     titleEl.textContent = '🃏 配對';
     const sizes = byLvl([3, 4], [4, 6], [6, 8]);
     const n = sizes[Math.min(round, 1)];
-    const items = shuffle(lvl() === 3 ? THINGS : EASY).slice(0, n);
+    const items = draw('mem', lvl() === 3 ? THINGS : EASY, n);
     const cards = shuffle([...items, ...items]);
     const cls = n === 3 ? 'c3' : n === 4 ? 'c4r2' : n === 6 ? 'c4r3' : 'c4r4';
 
@@ -481,11 +535,11 @@
     titleEl.textContent = '🔗 連連看';
     const base = byLvl(3, 3, 4);
     const n = Math.min(5, base + (round > 0 ? 1 : 0));
-    if (round === 0) linkSeen = [];
     let fresh = LINKS.filter((p) => !linkSeen.includes(p.a));
     if (fresh.length < n) { linkSeen = []; fresh = LINKS.slice(); }
     const pairs = shuffle(fresh).slice(0, n).map((p, i) => ({ ...p, id: i }));
     pairs.forEach((p) => linkSeen.push(p.a));
+    if (linkSeen.length > LINKS.length) linkSeen = linkSeen.slice(-n);
     const rights = shuffle(pairs);
     const lineColors = ['#FF5C8A', '#2E9BF0', '#3DB860', '#FF9500', '#AF52DE'];
 
@@ -682,6 +736,8 @@
     const stay = byLvl(1700, 1200, 900);
     const gap = byLvl(1100, 850, 700);
     const decoy = L === 3;
+    const moleE = drawOne('mole', ['🐹', '🐭', '🐰', '🐿️', '🦔'], (x) => x);
+    const decoyT = drawOne('decoy', [{ e: '🐱', n: '小貓' }, { e: '🐶', n: '小狗' }, { e: '🐷', n: '小豬' }], (x) => x.e);
     let hit = 0;
     let finished = false;
 
@@ -696,7 +752,7 @@
     const dotsEl = $('#wdots');
     const renderDots = () => { dotsEl.innerHTML = dotsHtml(goal, hit); };
     renderDots();
-    speak(decoy ? '打地鼠！小貓不要打喔！' : '打地鼠！');
+    speak(decoy ? `打地鼠！${decoyT.n}不要打喔！` : '打地鼠！');
 
     holes.forEach((h) => {
       const mole = h.querySelector('.mole');
@@ -706,9 +762,9 @@
         h.classList.remove('up');
         clearTimeout(downTimer.get(h));
         if (h.dataset.kind === 'cat') {
-          floatText(mole, '😿');
+          floatText(mole, '😵');
           sndBad();
-          speak('哎呀，是小貓！');
+          speak(`哎呀，是${decoyT.n}！`);
           return;
         }
         sndPop();
@@ -730,7 +786,7 @@
       const h = pick(free);
       const isCat = decoy && Math.random() < 0.25;
       h.dataset.kind = isCat ? 'cat' : 'mole';
-      h.querySelector('.mole').textContent = isCat ? '🐱' : '🐹';
+      h.querySelector('.mole').textContent = isCat ? decoyT.e : moleE;
       h.classList.add('up');
       clearTimeout(downTimer.get(h));
       downTimer.set(h, setTimeout(() => h.classList.remove('up'), stay));
@@ -806,12 +862,15 @@
   }
 
   // ---------- 數一數 ----------
+  let lastCount = 0;
   function startCount() {
     const L = lvl();
     quiz('🔢 數一數', 5, (r) => {
       const max = L === 1 ? (r < 2 ? 3 : 5) : L === 2 ? (r < 2 ? 5 : 7) : 10;
-      const n = rint(1, max);
-      const it = pick(L === 3 ? THINGS : EASY);
+      let n = rint(1, max);
+      if (n === lastCount) n = n % max + 1;
+      lastCount = n;
+      const it = drawOne('count', L === 3 ? THINGS : EASY);
       const nums = [n];
       const optN = L === 3 ? 4 : 3;
       while (nums.length < optN) {
@@ -842,14 +901,12 @@
       let pool;
       let say;
       let target;
-      if (L === 1) {
-        pool = shuffle(Array.from({ length: 10 }, (_, i) => ({ h: String(i + 1), key: i + 1, s: `數字${CN[i + 1]}` }))).slice(0, 3);
-      } else if (L === 2) {
-        pool = shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')).slice(0, 4).map((c) => ({ h: c, key: c, s: `字母${c}` }));
-      } else {
-        pool = shuffle(ZH_CHARS).slice(0, 4).map((c) => ({ h: c.c, key: c.c, s: c.s }));
-      }
-      target = pool[0];
+      let all;
+      if (L === 1) all = Array.from({ length: 10 }, (_, i) => ({ h: String(i + 1), key: i + 1, s: `數字${CN[i + 1]}` }));
+      else if (L === 2) all = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => ({ h: c, key: c, s: `字母${c}` }));
+      else all = ZH_CHARS.map((c) => ({ h: c.c, key: c.c, s: c.s }));
+      target = drawOne('abc' + L, all, (x) => String(x.key));
+      pool = [target, ...shuffle(all.filter((x) => x !== target)).slice(0, L === 1 ? 2 : 3)];
       say = L === 3 ? `找一找，${target.s}` : `找一找，${target.s}在哪裡？`;
       return {
         head: `<div class="t-text">${L === 3 ? '找一找這個字' : `找一找：${target.h}`}</div>`,
@@ -865,8 +922,9 @@
   function startShadow() {
     quiz('👤 影子配對', 5, (r) => {
       const count = r < 2 ? 3 : 4;
-      const pool = shuffle(lvl() === 1 ? EASY : THINGS).slice(0, count);
-      const target = pool[0];
+      const src = lvl() === 1 ? EASY : THINGS;
+      const target = drawOne('shadow', src);
+      const pool = [target, ...shuffle(src.filter((x) => x !== target)).slice(0, count - 1)];
       return {
         head: `<div class="t-pic">${target.e}</div><div class="t-text">哪一個是影子？</div>`,
         say: `哪一個是${target.n}的影子？`,
@@ -886,7 +944,7 @@
       const L = lvl();
       const cells = L === 1 ? 4 : L === 2 ? (r < 2 ? 4 : 6) : (r < 2 ? 6 : 12);
       const cls = { 4: 'odd4', 6: 'odd6', 12: 'odd12' }[cells];
-      const [a, b] = L === 3 && r >= 1 ? shuffle(pick(SIMILAR)) : shuffle(pick(GROUPS)).slice(0, 2);
+      const [a, b] = L === 3 && r >= 1 ? shuffle(drawOne('sim', SIMILAR, (x) => x.join())) : shuffle(drawOne('oddg', GROUPS, (x) => x.join())).slice(0, 2);
       const oddAt = rint(0, cells - 1);
       return {
         head: '<div class="t-text">哪一個不一樣？</div>',
@@ -904,8 +962,8 @@
     const play = (t) => (window.GH ? GH.playFile(`audio/animals/${t.f}.mp3`) : null);
     quiz('🔊 誰在叫', 5, (r) => {
       const count = r < 2 ? 3 : 4;
-      const pool = shuffle(SOUNDS).slice(0, count);
-      const target = pool[0];
+      const target = drawOne('snd', SOUNDS, (x) => x.f);
+      const pool = [target, ...shuffle(SOUNDS.filter((x) => x !== target)).slice(0, count - 1)];
       return {
         head: '<div class="t-text">是誰在叫？</div>',
         say: '',
@@ -927,7 +985,7 @@
     quiz('🧺 分類', 6, () => {
       const cats = shuffle(CATS).slice(0, kinds);
       const target = pick(cats);
-      const item = pick(target.items);
+      const item = drawOne('sort' + target.k, target.items, (x) => x);
       return {
         head: `<div class="t-pic">${item}</div><div class="t-text">${NAME[item]}要放哪一籃？</div>`,
         say: `${NAME[item]}，要放進哪一籃？`,
@@ -943,7 +1001,7 @@
   // ---------- 調顏色 ----------
   function startMix() {
     quiz('🎨 調顏色', 5, () => {
-      const m = pick(MIXES);
+      const m = drawOne('mix', MIXES, (x) => x.a + x.b);
       const pool = shuffle(COLORS.filter((c) => c.n !== m.r && c.n !== m.a && c.n !== m.b)).slice(0, 2);
       const opts = shuffle([C[m.r], ...pool]);
       const ball = (c) => `<span class="ball mini" style="background:${c.c}"></span>`;
@@ -963,7 +1021,7 @@
   function startMath() {
     const L = lvl();
     quiz('➕ 算一算', 6, (r) => {
-      const it = pick(EASY);
+      const it = drawOne('math', EASY);
       let a;
       let b;
       let plus = true;
@@ -1091,7 +1149,7 @@
       if (finished) return;
       if (area.querySelectorAll('.bubble').length >= 7) return;
       const size = 100 + Math.random() * 70;
-      const it = pick(EASY);
+      const it = drawOne('bub', EASY);
       const b = document.createElement('div');
       b.className = 'bubble';
       b.style.width = b.style.height = `${size}px`;
@@ -1124,6 +1182,200 @@
     state.cleanup = () => { finished = true; };
   }
 
+
+  // ---------- 認顏色 ----------
+  const COLOR_ITEMS = {
+    紅色: ['🍎', '🍓', '🍒', '🚒', '❤️', '🍅'],
+    黃色: ['🍌', '🌞', '🍋', '🐥', '⭐', '🧀'],
+    綠色: ['🐸', '🥦', '🥝', '🌳', '🐢', '🍀'],
+    藍色: ['🐳', '🌊', '🫐', '🧢', '🦋', '💙'],
+    橘色: ['🍊', '🥕', '🎃', '🦊', '🏀', '🍑'],
+    紫色: ['🍇', '🍆', '🔮', '☔', '🦄', '💜'],
+    粉紅色: ['🌸', '🐷', '🎀', '🍭', '🦩', '💗']
+  };
+  function startColor() {
+    const names = byLvl(['紅色', '黃色', '綠色', '藍色'], Object.keys(COLOR_ITEMS), Object.keys(COLOR_ITEMS));
+    const hex = { 紅色: '#FF3B30', 黃色: '#FFD60A', 綠色: '#34C759', 藍色: '#2E9BF0', 橘色: '#FF9500', 紫色: '#AF52DE', 粉紅色: '#FF7EB6' };
+    quiz('🌈 認顏色', 6, () => {
+      const cn = drawOne('colorn', names, (x) => x);
+      const item = drawOne('colori' + cn, COLOR_ITEMS[cn], (x) => x);
+      const others = shuffle(names.filter((n) => n !== cn)).slice(0, byLvl(2, 3, 3))
+        .map((n) => pick(COLOR_ITEMS[n]));
+      const opts = shuffle([item, ...others]);
+      return {
+        head: `<span class="ball mini" style="background:${hex[cn]}"></span><div class="t-text">哪一個是${cn}？</div>`,
+        say: `哪一個是${cn}？`,
+        layout: layoutFor(opts.length),
+        opts: opts.map((e) => ({ h: e, ok: e === item })),
+        praise: `對了！是${cn}`,
+        wrong: '再找找看'
+      };
+    }, '你認得好多顏色！', startColor);
+  }
+
+  // ---------- 認形狀 ----------
+  const SHAPES = [
+    { n: '圓形', svg: '<circle cx="50" cy="50" r="42"/>' },
+    { n: '正方形', svg: '<rect x="10" y="10" width="80" height="80" rx="5"/>' },
+    { n: '三角形', svg: '<polygon points="50,8 94,88 6,88"/>' },
+    { n: '星星', svg: '<polygon points="50,5 61,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 39,38"/>' },
+    { n: '愛心', svg: '<path d="M50 90 C8 56 4 26 27 16 C40 11 50 21 50 29 C50 21 60 11 73 16 C96 26 92 56 50 90Z"/>' },
+    { n: '長方形', svg: '<rect x="3" y="24" width="94" height="52" rx="4"/>' },
+    { n: '菱形', svg: '<polygon points="50,4 94,50 50,96 6,50"/>' },
+    { n: '橢圓形', svg: '<ellipse cx="50" cy="50" rx="46" ry="30"/>' }
+  ];
+  const SHAPE_COLORS = ['#FF5C5C', '#4D96FF', '#FFB400', '#38C172', '#A855F7', '#FF7EB6', '#F97316'];
+  const shapeSvg = (sh, c) => `<span class="shp"><svg viewBox="0 0 100 100" fill="${c}" stroke="#fff" stroke-width="3">${sh.svg}</svg></span>`;
+  function startShape() {
+    const pool = SHAPES.slice(0, byLvl(4, 6, 8));
+    quiz('🔺 認形狀', 6, () => {
+      const target = drawOne('shape' + lvl(), pool, (x) => x.n);
+      const cols = shuffle(SHAPE_COLORS);
+      const opts = shuffle([target, ...shuffle(pool.filter((x) => x !== target)).slice(0, byLvl(2, 3, 3))]);
+      return {
+        head: `<div class="t-text">哪一個是${target.n}？</div>`,
+        say: `哪一個是${target.n}？`,
+        layout: layoutFor(opts.length),
+        opts: opts.map((o, i) => ({ h: shapeSvg(o, cols[i]), ok: o === target })),
+        praise: `對了！是${target.n}`,
+        wrong: '再找找看'
+      };
+    }, '你認得好多形狀！', startShape);
+  }
+
+  // ---------- 比一比 (大小 / 多少) ----------
+  function startSize() {
+    const L = lvl();
+    const modes = L === 1 ? ['big', 'small'] : ['big', 'small', 'more', 'less'];
+    let mi = rint(0, modes.length - 1);
+    quiz('📏 比一比', 6, () => {
+      const mode = modes[mi % modes.length];
+      mi += 1;
+      const it = drawOne('size', EASY);
+      if (mode === 'big' || mode === 'small') {
+        const cnt = L === 3 ? 4 : 3;
+        const sizes = shuffle([6, 9, 12, 15].slice(0, cnt === 4 ? 4 : 3).map((v, i, a) => (cnt === 3 ? [5, 9.5, 14][i] : v)));
+        const want = mode === 'big' ? Math.max(...sizes) : Math.min(...sizes);
+        const word = mode === 'big' ? '最大' : '最小';
+        return {
+          head: `<div class="t-text">哪一個${word}？</div>`,
+          say: `哪一個${word}？`,
+          layout: layoutFor(cnt),
+          opts: sizes.map((v) => ({ h: `<span class="szitem" style="font-size:${v}vmin">${it.e}</span>`, ok: v === want })),
+          praise: `對了！這個${word}`,
+          wrong: '再看看'
+        };
+      }
+      // 多 / 少：兩堆
+      const a = rint(2, L === 2 ? 6 : 9);
+      let b = rint(1, L === 2 ? 6 : 9);
+      if (b === a) b = a > 1 ? a - 1 : a + 1;
+      const wantMore = mode === 'more';
+      const okA = wantMore ? a > b : a < b;
+      const word = wantMore ? '比較多' : '比較少';
+      const heap = (n) => `<span class="heap">${Array(n).fill(it.e).join('')}</span>`;
+      return {
+        head: `<div class="t-text">哪一邊${word}？</div>`,
+        say: `哪一邊${word}？`,
+        layout: 'n3 basket2',
+        opts: [{ h: heap(a), ok: okA, cls: 'heapopt' }, { h: heap(b), ok: !okA, cls: 'heapopt' }],
+        praise: `對了！這邊${word}`,
+        wrong: '再數數看'
+      };
+    }, '你很會比較！', startSize);
+  }
+
+  // ---------- 少了誰 ----------
+  function startMissing() {
+    const L = lvl();
+    const n = byLvl(3, 4, 5);
+    quiz('🙈 少了誰', 5, () => {
+      const set = draw('miss', EASY, n);
+      const gone = pick(set);
+      const rest = set.filter((x) => x !== gone);
+      const decoys = shuffle(EASY.filter((x) => !set.includes(x))).slice(0, 2);
+      const opts = shuffle([gone, ...decoys]);
+      let revealed = false;
+      return {
+        head: '<div class="t-text" id="mtxt">記住有哪些喔！</div>',
+        say: '記住有哪些，等一下有一個會不見',
+        mid: `<div class="count-area" id="mset">${set.map((x) => `<span class="cnt-item" style="font-size:clamp(54px,13vmin,120px)">${x.e}</span>`).join('')}</div>`,
+        layout: 'n3',
+        opts: opts.map((o) => ({ h: o.e, ok: o === gone })),
+        gate: () => revealed,
+        onShow: () => later(() => {
+          const box = document.getElementById('mset');
+          const t = document.getElementById('mtxt');
+          if (!box || !t) return;
+          box.innerHTML = rest.map((x) => `<span class="cnt-item" style="font-size:clamp(54px,13vmin,120px)">${x.e}</span>`).join('') + '<span class="cnt-item" style="font-size:clamp(54px,13vmin,120px)">❓</span>';
+          t.textContent = '誰不見了？';
+          revealed = true;
+          speak('誰不見了？');
+        }, 2600 + n * 500),
+        after: () => { const box = document.getElementById('mset'); if (box) box.innerHTML = set.map((x) => `<span class="cnt-item" style="font-size:clamp(54px,13vmin,120px)">${x.e}</span>`).join(''); },
+        praise: `對了！是${gone.n}`,
+        delay: 1800,
+        wrong: '再想想看'
+      };
+    }, '你的記性真好！', startMissing);
+  }
+
+  // ---------- 數字排排站 ----------
+  function startOrder() {
+    leaveGame();
+    titleEl.textContent = '🔢 數字排排站';
+    const L = lvl();
+    let round = 0;
+    const totalRounds = 3;
+
+    function begin() {
+      const n = byLvl(3, 5, 6) + (round > 0 ? 1 : 0);
+      const down = L === 3 && round === 2;
+      let nums;
+      if (L === 3) {
+        const set = new Set();
+        while (set.size < n) set.add(rint(1, 20));
+        nums = [...set];
+      } else {
+        nums = Array.from({ length: n }, (_, i) => i + 1);
+      }
+      const want = nums.slice().sort((a, b) => (down ? b - a : a - b));
+      let idx = 0;
+      let order = shuffle(nums);
+      if (order.every((v, i) => v === want[i])) order = order.reverse();
+      stage.innerHTML = `
+        <div class="find">
+          <div class="target"><div class="t-text">${down ? '從大到小，照順序點！' : '從小到大，照順序點！'}</div><button class="t-speak" type="button" aria-label="再說一次">🔊</button></div>
+          <div class="order-area" id="oa">${order.map((v) => `<button class="ord" type="button" data-v="${v}"><span>${v}</span></button>`).join('')}</div>
+          ${dotsHtml(totalRounds, round)}
+        </div>`;
+      speak(down ? '從大到小，照順序點' : '從小到大，照順序點');
+      $('.t-speak').addEventListener('click', () => { sndTap(); speak(down ? '從大到小，照順序點' : '從小到大，照順序點'); });
+      stage.querySelectorAll('.ord').forEach((b) => b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (b.classList.contains('done')) return;
+        const v = Number(b.dataset.v);
+        if (v === want[idx]) {
+          b.classList.add('done');
+          sndPop();
+          speak(CN[v] || String(v));
+          idx += 1;
+          if (idx >= want.length) {
+            round += 1;
+            if (round >= totalRounds) later(() => win('數字都排好了！', startOrder), 900);
+            else later(begin, 1100);
+          }
+        } else {
+          b.classList.remove('wrong');
+          void b.offsetWidth;
+          b.classList.add('wrong');
+          sndBad();
+          speak('再找找看');
+        }
+      }));
+    }
+    begin();
+  }
 
   // ---------- 接水果 ----------
   function startCatch() {

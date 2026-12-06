@@ -5,23 +5,41 @@
   const CANVAS_H = 750;
   const MAX_UNDO = 10;
 
-  // 14 種高飽和、適合兒童辨識的糖果色系
-  const COLORS = [
-    { name: '蘋果紅', hex: '#FF3B30' },
-    { name: '草莓粉', hex: '#FF6B9D' },
-    { name: '橘子橘', hex: '#FF8C24' },
-    { name: '太陽黃', hex: '#FFD60A' },
-    { name: '萊姆綠', hex: '#7ED957' },
-    { name: '森林綠', hex: '#1CA65A' },
-    { name: '天空藍', hex: '#38BDF8' },
-    { name: '海洋藍', hex: '#2563EB' },
-    { name: '葡萄紫', hex: '#8B5CF6' },
-    { name: '薰衣草', hex: '#C084FC' },
-    { name: '膚色',   hex: '#FFD0A8' },
-    { name: '巧克力', hex: '#8B5A2B' },
-    { name: '純潔白', hex: '#FFFFFF' },
-    { name: '烏鴉黑', hex: '#222222' }
-  ];
+  // 調色盤：鮮豔 / 粉彩 / 自然與膚色 (閃亮色在 sparkle.js)
+  const PALETTES = {
+    basic: [
+      { name: '蘋果紅', hex: '#FF3B30' }, { name: '深紅', hex: '#C81E3A' }, { name: '草莓粉', hex: '#FF6B9D' },
+      { name: '桃紅', hex: '#FF2E93' }, { name: '洋紅', hex: '#E11D8E' }, { name: '橘紅', hex: '#FF5722' },
+      { name: '橘子橘', hex: '#FF8C24' }, { name: '琥珀', hex: '#FFB020' }, { name: '太陽黃', hex: '#FFD60A' },
+      { name: '檸檬黃', hex: '#F4F03C' }, { name: '萊姆綠', hex: '#7ED957' }, { name: '草綠', hex: '#4CC24A' },
+      { name: '森林綠', hex: '#1CA65A' }, { name: '深綠', hex: '#0B6E3A' }, { name: '薄荷綠', hex: '#2EE6A6' },
+      { name: '青綠', hex: '#14B8A6' }, { name: '水藍', hex: '#22D3EE' }, { name: '天空藍', hex: '#38BDF8' },
+      { name: '海洋藍', hex: '#2563EB' }, { name: '深藍', hex: '#1E3A8A' }, { name: '靛藍', hex: '#4F46E5' },
+      { name: '葡萄紫', hex: '#8B5CF6' }, { name: '薰衣草', hex: '#C084FC' }, { name: '紫紅', hex: '#C026D3' },
+      { name: '純潔白', hex: '#FFFFFF' }, { name: '烏鴉黑', hex: '#222222' }
+    ],
+    soft: [
+      { name: '櫻花粉', hex: '#FFC2D1' }, { name: '棉花糖粉', hex: '#FFB3C6' }, { name: '淡粉', hex: '#FFD9E2' },
+      { name: '蜜桃', hex: '#FFCBA4' }, { name: '杏色', hex: '#FFDAB9' }, { name: '奶油橘', hex: '#FFE5B4' },
+      { name: '奶油黃', hex: '#FFF3B0' }, { name: '香蕉黃', hex: '#FDFD96' }, { name: '嫩芽綠', hex: '#E4F5B0' },
+      { name: '抹茶綠', hex: '#C9F2C7' }, { name: '薄荷糖', hex: '#B5EAD7' }, { name: '冰藍', hex: '#A0E7E5' },
+      { name: '嬰兒藍', hex: '#BDE0FE' }, { name: '粉天藍', hex: '#A2D2FF' }, { name: '淡紫', hex: '#CDB4DB' },
+      { name: '丁香', hex: '#E2CFEA' }, { name: '玫瑰粉', hex: '#F4C2C2' }, { name: '珊瑚粉', hex: '#FFB5A7' },
+      { name: '米色', hex: '#F7E1D7' }, { name: '雲朵白', hex: '#EDEDE9' }, { name: '橄欖淡綠', hex: '#DDE5B6' },
+      { name: '灰綠', hex: '#CAD2C5' }, { name: '淡青', hex: '#CFF5F0' }, { name: '淡藍紫', hex: '#C8C6F5' }
+    ],
+    earth: [
+      { name: '淺膚色', hex: '#FFE0BD' }, { name: '膚色', hex: '#FFD0A8' }, { name: '小麥色', hex: '#F1C27D' },
+      { name: '蜜糖色', hex: '#E0AC69' }, { name: '古銅膚', hex: '#C68642' }, { name: '深膚色', hex: '#8D5524' },
+      { name: '深咖啡膚', hex: '#5C3317' }, { name: '巧克力', hex: '#8B5A2B' }, { name: '赭紅', hex: '#A0522D' },
+      { name: '磚紅', hex: '#B04A3A' }, { name: '鐵鏽', hex: '#7C2D12' }, { name: '咖啡', hex: '#6B4423' },
+      { name: '卡其', hex: '#D2B48C' }, { name: '沙色', hex: '#C2B280' }, { name: '橄欖綠', hex: '#7A8B3A' },
+      { name: '苔蘚綠', hex: '#556B2F' }, { name: '墨綠', hex: '#2F4F4F' }, { name: '海軍藍', hex: '#1F2A44' },
+      { name: '石板灰', hex: '#708090' }, { name: '淺灰', hex: '#CBD5E1' }, { name: '灰色', hex: '#9CA3AF' },
+      { name: '深灰', hex: '#4B5563' }, { name: '酒紅', hex: '#722F37' }, { name: '焦糖', hex: '#C47F33' }
+    ]
+  };
+  const COLORS = PALETTES.basic;
 
   // DOM 元素
   const canvasStage = document.getElementById('canvas-stage');
@@ -190,8 +208,9 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'color-swatch shiny' + (state.special === s.id ? ' active' : '');
-        btn.style.backgroundImage = `url(${window.SPARKLE.swatch(s.id, 92)})`;
         btn.style.backgroundSize = 'cover';
+        btn.dataset.sid = s.id;
+        btn.style.backgroundColor = '#EEE';
         btn.setAttribute('aria-label', s.name);
         btn.title = s.name;
         btn.addEventListener('click', () => {
@@ -203,9 +222,19 @@
         });
         colorGrid.appendChild(btn);
       });
+      // 材質圖一張一張慢慢畫，避免一次卡住
+      const token = (renderPalette.token = (renderPalette.token || 0) + 1);
+      const todo = [...colorGrid.querySelectorAll('.color-swatch.shiny')];
+      const step = () => {
+        if (renderPalette.token !== token || !todo.length) return;
+        const b = todo.shift();
+        b.style.backgroundImage = `url(${window.SPARKLE.swatch(b.dataset.sid, 92)})`;
+        setTimeout(step, 16);
+      };
+      step();
       return;
     }
-    COLORS.forEach((c, idx) => {
+    (PALETTES[state.paletteSet] || COLORS).forEach((c, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'color-swatch' + (c.hex === '#FFFFFF' ? ' is-white' : '') + (!state.special && c.hex === state.color ? ' active' : '');

@@ -1,7 +1,7 @@
 {
-  "name": "童話魔法著色屋",
-  "short_name": "著色屋",
-  "description": "適合小朋友在 iPad 遊玩的童話卡通著色遊戲",
+  "name": "兒童繪畫遊戲屋",
+  "short_name": "繪畫遊戲屋",
+  "description": "適合小朋友在 iPad 使用的繪畫著色與益智遊戲",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
