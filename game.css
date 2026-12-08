@@ -568,3 +568,7 @@ html, body {
 .ord:active { transform: scale(.94); }
 .ord.done { background: #D9F99D; color: #65A30D; opacity: .55; transform: scale(.88); text-shadow: none; }
 .ord.wrong { animation: shake .35s; }
+
+/* 7 歲以上的算式 */
+.link-wrap.math .node { font-size: calc(var(--ns) * 0.28); font-weight: 900; color: #7A3E10; white-space: nowrap; }
+.expr { font-weight: 900; color: #C2571A; font-size: clamp(34px, 8vmin, 80px); white-space: nowrap; }
