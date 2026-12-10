@@ -63,6 +63,10 @@
     { "id": "img-nature-sunflower", "name": "向日葵和太陽", "emoji": "🌻", "cat": "nature", "age": 1, "src": "images/nature-sunflower.png" },
     { "id": "img-sport-ring", "name": "游泳圈和小鴨", "emoji": "🦆", "cat": "sport", "age": 1, "src": "images/sport-ring.png" },
     { "id": "img-fantasy-mermaid", "name": "小美人魚", "emoji": "🧜", "cat": "fantasy", "age": 1, "src": "images/fantasy-mermaid.png" },
+    { "id": "img-cny-lantern", "name": "大燈籠", "emoji": "🏮", "cat": "cny", "age": 1, "src": "images/cny-lantern.png" },
+    { "id": "img-cny-envelope", "name": "大紅包", "emoji": "🧧", "cat": "cny", "age": 1, "src": "images/cny-envelope.png" },
+    { "id": "img-cny-ingot", "name": "金元寶", "emoji": "💰", "cat": "cny", "age": 1, "src": "images/cny-ingot.png" },
+    { "id": "img-cny-sheep", "name": "羊年小綿羊", "emoji": "🐑", "cat": "cny", "age": 1, "src": "images/cny-sheep.png" },
     // 4–6 歲：細節適中
     { "id": "img-mid-zoo", "name": "動物園好朋友", "emoji": "🦁", "cat": "animal", "age": 2, "src": "images/mid-zoo.png" },
     { "id": "img-mid-playground", "name": "公園遊樂場", "emoji": "🛝", "cat": "people", "age": 2, "src": "images/mid-playground.png" },
@@ -112,6 +116,10 @@
     { "id": "img-mid-ocean-seahorse", "name": "海馬和烏龜", "emoji": "🐢", "cat": "ocean", "age": 2, "src": "images/mid-ocean-seahorse.png" },
     { "id": "img-mid-space-ship", "name": "太空船探險", "emoji": "🚀", "cat": "space", "age": 2, "src": "images/mid-space-ship.png" },
     { "id": "img-mid-sport-bike", "name": "公園騎腳踏車", "emoji": "🚴", "cat": "sport", "age": 2, "src": "images/mid-sport-bike.png" },
+    { "id": "img-mid-cny-panda", "name": "熊貓拜年", "emoji": "🐼", "cat": "cny", "age": 2, "src": "images/mid-cny-panda.png" },
+    { "id": "img-mid-cny-dumpling", "name": "全家包餃子", "emoji": "🥟", "cat": "cny", "age": 2, "src": "images/mid-cny-dumpling.png" },
+    { "id": "img-mid-cny-cracker", "name": "放鞭炮", "emoji": "🧨", "cat": "cny", "age": 2, "src": "images/mid-cny-cracker.png" },
+    { "id": "img-mid-cny-tangerine", "name": "橘子和梅花", "emoji": "🍊", "cat": "cny", "age": 2, "src": "images/mid-cny-tangerine.png" },
     // 7 歲以上：精緻細節
     { "id": "img-hard-whale", "name": "大鯨魚", "emoji": "🐋", "cat": "ocean", "age": 3, "src": "images/hard-whale.png" },
     { "id": "img-hard-pirate", "name": "海盜船", "emoji": "🏴‍☠️", "cat": "ocean", "age": 3, "src": "images/hard-pirate.png" },
@@ -144,7 +152,11 @@
     { "id": "img-hard-fruit-berry", "name": "草莓農場", "emoji": "🍓", "cat": "fruit", "age": 3, "src": "images/hard-fruit-berry.png" },
     { "id": "img-hard-holiday-santa", "name": "聖誕老公公", "emoji": "🎅", "cat": "holiday", "age": 3, "src": "images/hard-holiday-santa.png" },
     { "id": "img-hard-job-builder", "name": "建築工地", "emoji": "🏗️", "cat": "job", "age": 3, "src": "images/hard-job-builder.png" },
-    { "id": "img-hard-vehicle-city", "name": "城市街道", "emoji": "🚦", "cat": "vehicle", "age": 3, "src": "images/hard-vehicle-city.png" }
+    { "id": "img-hard-vehicle-city", "name": "城市街道", "emoji": "🚦", "cat": "vehicle", "age": 3, "src": "images/hard-vehicle-city.png" },
+    { "id": "img-hard-cny-dinner", "name": "除夕年夜飯", "emoji": "🍲", "cat": "cny", "age": 3, "src": "images/hard-cny-dinner.png" },
+    { "id": "img-hard-cny-dragon", "name": "舞龍", "emoji": "🐉", "cat": "cny", "age": 3, "src": "images/hard-cny-dragon.png" },
+    { "id": "img-hard-cny-festival", "name": "元宵燈會", "emoji": "🏮", "cat": "cny", "age": 3, "src": "images/hard-cny-festival.png" },
+    { "id": "img-hard-cny-market", "name": "辦年貨", "emoji": "🍬", "cat": "cny", "age": 3, "src": "images/hard-cny-market.png" }
   ].map((t) => ({ ...t, thumbUrl: t.src.replace('images/', 'images/thumbs/').replace('.png', '.jpg') }));
 
   window.COLORING_TEMPLATES.unshift(...items);
