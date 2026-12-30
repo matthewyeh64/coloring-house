@@ -2,6 +2,31 @@
 (function () {
   'use strict';
 
+  // iPhone 側邊的靜音開關預設會讓網頁的 Web Audio 全部沒聲音 (藍牙喇叭、iPad 則不受影響)。
+  // 告訴 Safari 這是「播放媒體」，就不會被靜音開關擋掉。
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) { /* 忽略 */ }
+  // 舊版 iOS (16.4 以前) 沒有 audioSession：第一次點擊時放一段無聲的 <audio>，效果相同
+  if (!navigator.audioSession) {
+    const unlock = () => {
+      document.removeEventListener('pointerdown', unlock, true);
+      try {
+        const n = 4410; // 0.1 秒、44.1kHz、16-bit 單聲道的靜音 WAV
+        const b = new Uint8Array(44 + n * 2);
+        const dv = new DataView(b.buffer);
+        const w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+        w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt ');
+        dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+        dv.setUint32(24, 44100, true); dv.setUint32(28, 88200, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+        w(36, 'data'); dv.setUint32(40, n * 2, true);
+        const a = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
+        a.loop = true;
+        a.setAttribute('playsinline', '');
+        a.play().catch(() => {});
+      } catch (_) { /* 忽略 */ }
+    };
+    document.addEventListener('pointerdown', unlock, true);
+  }
+
   const AGES = {
     '1': { emoji: '🐣', label: '3 歲', sub: '粗線條・簡單遊戲' },
     '2': { emoji: '🧒', label: '4–6 歲', sub: '可愛卡通・更多變化' },
