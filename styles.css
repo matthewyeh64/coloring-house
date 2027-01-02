@@ -724,6 +724,9 @@ html, body {
 }
 
 /* 主題分類 */
-.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 2px 10px; flex-shrink: 0; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 2px 10px; flex-shrink: 0; max-height: 24vh; overflow-y: auto; }
+@media (max-width: 600px), (max-height: 600px) {
+  .cat-tabs { flex-wrap: nowrap; max-height: none; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+}
 .cat-tab { flex-shrink: 0; border: 3px solid #EAD9BE; background: #fff; border-radius: 999px; padding: 6px 16px; font-size: 1.05rem; font-weight: 800; color: #6B4A2B; cursor: pointer; font-family: inherit; }
 .cat-tab.active { background: #FFE082; border-color: #FF9F1C; }
