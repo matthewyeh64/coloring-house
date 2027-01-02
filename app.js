@@ -226,7 +226,8 @@
       const token = (renderPalette.token = (renderPalette.token || 0) + 1);
       const todo = [...colorGrid.querySelectorAll('.color-swatch.shiny')];
       const step = () => {
-        if (renderPalette.token !== token || !todo.length) return;
+        if (renderPalette.token !== token) return;
+        if (!todo.length) { window.SPARKLE.releaseScratch(); return; }
         const b = todo.shift();
         b.style.backgroundImage = `url(${window.SPARKLE.swatch(b.dataset.sid, 92)})`;
         setTimeout(step, 16);
@@ -692,6 +693,23 @@
   function stampCrayon(ctx, x, y, radius, color) {
     ctx.fillStyle = color;
     const density = Math.max(16, Math.round(radius * 1.4));
+    if (typeof color !== 'string') {
+      // 材質圖案一顆一顆填在手機上會卡死，改成整把顆粒一次填完
+      ctx.globalAlpha = 0.7;
+      ctx.beginPath();
+      for (let i = 0; i < density; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.sqrt(Math.random()) * radius;
+        const px = x + Math.cos(angle) * dist;
+        const py = y + Math.sin(angle) * dist;
+        const dotR = 1.2 + Math.random() * 2.2;
+        ctx.moveTo(px + dotR, py);
+        ctx.arc(px, py, dotR, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      return;
+    }
     for (let i = 0; i < density; i++) {
       const angle = Math.random() * Math.PI * 2;
       const dist = Math.sqrt(Math.random()) * radius;
@@ -707,13 +725,16 @@
   }
 
   // 目前的顏色：一般色是 hex，閃亮色是材質圖案
-  const patternCache = {};
+  // 材質圖案很占記憶體，只留目前這一個
+  let patternId = null;
+  let pattern = null;
   function currentPaint() {
     if (!state.special || !window.SPARKLE) return state.color;
-    if (!patternCache[state.special]) {
-      patternCache[state.special] = strokeCtx.createPattern(window.SPARKLE.canvas(state.special), 'repeat');
+    if (patternId !== state.special) {
+      pattern = strokeCtx.createPattern(window.SPARKLE.canvas(state.special), 'repeat');
+      patternId = state.special;
     }
-    return patternCache[state.special];
+    return pattern;
   }
 
   // 閃亮色畫的時候，偶爾冒出小星星光點

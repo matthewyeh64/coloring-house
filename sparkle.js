@@ -483,6 +483,8 @@
   // 只保留最近用到的幾種材質 (每張 1000x750 很吃記憶體)，其餘用到再重畫
   const cache = new Map();
   const swatches = {};
+  const release = (c) => { c.width = c.height = 0; };
+  let scratch = null; // 畫小圖示共用的一張暫存畫布
   function ensure(id) {
     const hit = cache.get(id);
     if (hit) { cache.delete(id); cache.set(id, hit); return hit; }
@@ -491,7 +493,12 @@
     builders[id](ctx);
     const entry = { canvas, data: null };
     cache.set(id, entry);
-    while (cache.size > 4) cache.delete(cache.keys().next().value);
+    // iPhone/iPad 對畫布總記憶體有上限，丟掉的畫布要歸零才會馬上釋放
+    while (cache.size > 2) {
+      const old = cache.keys().next().value;
+      release(cache.get(old).canvas);
+      cache.delete(old);
+    }
     return entry;
   }
   function dataOf(id) {
@@ -510,6 +517,8 @@
       const i = ((y % H) * W + (x % W)) * 4;
       return [d[i], d[i + 1], d[i + 2]];
     },
+    // 全部小圖示畫完後釋放暫存畫布
+    releaseScratch() { if (scratch) { release(scratch); scratch = null; } },
     // 小圖示 (調色盤用)
     swatch(id, size) {
       const key = id + size;
@@ -517,8 +526,17 @@
       const c = document.createElement('canvas');
       c.width = c.height = size;
       const ctx = c.getContext('2d');
-      ctx.drawImage(ensure(id).canvas, 300, 200, 220, 220, 0, 0, size, size);
+      let src = cache.get(id) && cache.get(id).canvas;
+      if (!src) { // 32 種材質全用同一張暫存畫布畫，不各自占記憶體
+        if (!scratch) scratch = newCanvas();
+        src = scratch;
+        const sctx = src.getContext('2d', { willReadFrequently: true });
+        sctx.clearRect(0, 0, W, H);
+        builders[id](sctx);
+      }
+      ctx.drawImage(src, 300, 200, 220, 220, 0, 0, size, size);
       swatches[key] = c.toDataURL('image/png');
+      release(c);
       return swatches[key];
     },
     sparkleCross
